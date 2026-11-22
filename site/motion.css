@@ -47,6 +47,7 @@
 .cc-note .cc-in{background:#FFE98A;border-color:#EBCF5C;color:#3b3200}
 .cc-note.dk .cc-in{background:#FFD3BF;border-color:#F3B597;color:#4a1b07}
 .cc-note small{color:#7a6a1e}
+.cc-note.dk small{color:#8a3f1c}
 .pin{width:12px;height:12px;border-radius:50%;background:var(--signal);box-shadow:inset -2px -2px 0 rgba(0,0,0,.2)}
 @keyframes float{50%{transform:rotate(var(--r)) translateY(-7px)}}
 .story-foot{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:3}

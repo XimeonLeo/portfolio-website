@@ -51,27 +51,67 @@
   const mouse = { x: -999, y: -999 };
   const rnd = (a, b) => a + Math.random() * (b - a);
 
-  /* workflows scattered down the page, mostly in the side margins */
-  const PAR = .55; // parallax: the graph moves a little slower than the page
-  let flows = [];
+  /* the data current: soft particles drifting along slow flowing curves across the whole page.
+     They curl around the cursor, stretch into streaks when the page scrolls, and now and then one
+     carries an orange spark. Night: they glow like fireflies. */
+  let parts = [], lastSY = scrollY, scrollV = 0;
   function buildFlows() {
-    flows = [];
-    const span = docH * PAR + H, gap = 340;
-    let side = Math.random() < .5 ? 0 : 1;
-    for (let y = 120; y < span; y += gap * rnd(.8, 1.25)) {
-      const n = 3 + Math.floor(Math.random() * 3), size = 30, step = rnd(64, 84);
-      const w = (n - 1) * step + size, wide = W > 1320;
-      const margin = wide ? (W - 1180) / 2 : W * .22;
-      let x0 = side ? W - Math.max(margin, w + 30) + rnd(-10, 20) : rnd(14, Math.max(20, margin - w - 10));
-      if (!wide) x0 = side ? W - w - rnd(8, 40) : rnd(8, 40);
-      const nodes = [];
-      let yy = y;
-      for (let i = 0; i < n; i++) { nodes.push({ x: x0 + i * step, y: yy, trig: i === 0, lit: 0, ok: 0 }); yy += rnd(-26, 26); }
-      // sometimes a branch drops below the main line
-      if (n > 3 && Math.random() < .45) { const b = nodes[1]; nodes.push({ x: b.x + step, y: b.y + rnd(56, 74), branch: 1, from: 1, lit: 0, ok: 0 }); }
-      flows.push({ nodes, run: -1, t: 0, next: rnd(1.5, 9) });
-      side = 1 - side;
+    const n = Math.round(Math.min(170, Math.max(50, W * H / 9000)));
+    parts = Array.from({ length: n }, () => newPart(true));
+  }
+  function newPart(anywhere) {
+    return { x: anywhere ? Math.random() * W : -10, y: Math.random() * H, vx: 0, vy: 0,
+      r: rnd(1.1, 2.6), a: rnd(.35, 1), spark: Math.random() < .07, age: anywhere ? rnd(0, 10) : 0, max: rnd(7, 15), life: rnd(0, 6.3), sp: rnd(.7, 1.3), o: rnd(-.6, .6) };
+  }
+  // a smooth, slowly changing direction field (cheap layered waves, no noise library)
+  const angleAt = (x, y, t) => Math.sin(x * .0019 + t * .07) * 1.3 + Math.cos(y * .0024 - t * .05) * 1.1 + Math.sin((x - y) * .0009 + t * .03) * .9;
+  function drawFlows(dt, sy, t) {
+    const night = isNight();
+    const dy = sy - lastSY; lastSY = sy;
+    scrollV += ((dt > 0 ? dy / dt : 0) - scrollV) * Math.min(1, dt * 6);
+    const sv = Math.max(-2400, Math.min(2400, scrollV));
+    const ink = night ? '226,232,255' : '40,34,24', spark = '255,106,50';
+    const k = W < 700 ? .6 : 1; // phones: softer, text sits everywhere there
+    if (night) cx.globalCompositeOperation = 'lighter';
+    cx.lineCap = 'round';
+    for (const p of parts) {
+      const ang = angleAt(p.x, p.y + sy * .35, t) + p.o;
+      let fx = Math.cos(ang) * 22 + 14, fy = Math.sin(ang) * 22;
+      // the cursor: a gentle whirl, pulling particles into an orbit
+      const mx = mouse.x - p.x, my = mouse.y - p.y, d2 = mx * mx + my * my;
+      let near = 0;
+      if (d2 < 48000) { const d = Math.sqrt(d2) || 1; near = 1 - d / 219; fx += (-my / d * 120 + mx / d * 28) * near; fy += (mx / d * 120 + my / d * 28) * near; }
+      const e = Math.min(1, dt * 2.2);
+      p.vx += (fx * p.sp - p.vx) * e; p.vy += (fy * p.sp - p.vy) * e;
+      if (!reduce) { p.x += p.vx * dt; p.y += p.vy * dt - dy * .35; }
+      p.life += dt; p.age += dt;
+      if (p.age > p.max) { Object.assign(p, newPart(true)); p.age = 0; }
+      if (p.x > W + 20 || p.x < -30 || p.y < -40 || p.y > H + 40) { Object.assign(p, newPart(false)); if (dy > 4) { p.x = Math.random() * W; p.y = H + 20; } else if (dy < -4) { p.x = Math.random() * W; p.y = -20; } }
+      const tw = (.65 + .35 * Math.sin(p.life * 1.7)) * Math.sin(Math.min(1, p.age / p.max) * Math.PI);
+      let al = (night ? .5 : .42) * p.a * tw * k + near * (night ? .45 : .35);
+      const col = p.spark ? spark : ink;
+      if (p.spark) al = Math.min(1, al * (night ? 1.7 : 2.2));
+      // streak: longer when the page is scrolling or the particle is fast
+      const sl = .16 + Math.min(.5, Math.abs(sv) / 3000);
+      const tx = p.x - p.vx * sl, ty = p.y - p.vy * sl + sv * sl * .06;
+      cx.strokeStyle = `rgba(${col},${al})`; cx.lineWidth = p.r;
+      cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(p.x, p.y); cx.stroke();
+      if (night || p.spark) {
+        const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        g.addColorStop(0, `rgba(${col},${al * .5})`); g.addColorStop(1, `rgba(${col},0)`);
+        cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 5, 0, 6.29); cx.fill();
+      }
     }
+    // faint threads between close neighbours near the cursor: the "network" forms where you look
+    if (mouse.x > -100) {
+      const close = parts.filter(p => Math.hypot(mouse.x - p.x, mouse.y - p.y) < 200);
+      cx.lineWidth = .7;
+      for (let i = 0; i < close.length; i++) for (let j = i + 1; j < close.length; j++) {
+        const a = close[i], b = close[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 70) { cx.strokeStyle = `rgba(${night ? '255,138,92' : '255,79,26'},${(1 - d / 70) * (night ? .28 : .22)})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+      }
+    }
+    cx.globalCompositeOperation = 'source-over';
   }
 
   /* sky */
@@ -94,70 +134,53 @@
     buildFlows(); buildSky();
   }
 
-  /* drawing helpers */
-  function rr(x, y, w, h, r, left) {
-    cx.beginPath();
-    const rl = left ? h / 2 : r;
-    cx.moveTo(x + rl, y); cx.lineTo(x + w - r, y); cx.quadraticCurveTo(x + w, y, x + w, y + r);
-    cx.lineTo(x + w, y + h - r); cx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    cx.lineTo(x + rl, y + h); cx.quadraticCurveTo(x, y + h, x, y + h - rl); cx.lineTo(x, y + rl); cx.quadraticCurveTo(x, y, x + rl, y);
-    cx.closePath();
+  /* silk ribbons: bands of fine lines sweeping across the page, slowly twisting, carrying glowing pulses */
+  const ribbons = [
+    { y0: .22, amp: 70, f: .0032, s: .22, ph: 0, lines: 14, gap: 4.2, hot: false },
+    { y0: .62, amp: 95, f: .0022, s: -.16, ph: 2.1, lines: 18, gap: 3.6, hot: true },
+    { y0: 1.05, amp: 60, f: .0041, s: .27, ph: 4.2, lines: 11, gap: 5, hot: false },
+  ].map(r => ({ ...r, pulses: [{ u: Math.random(), v: rnd(.05, .09) }, { u: Math.random(), v: rnd(.04, .07) }] }));
+  function ribbonY(r, x, i, t, base) {
+    const tw = Math.sin(x * .0016 + t * .35 + r.ph) ; // the twist: lines bunch up and fan out
+    return base + Math.sin(x * r.f + t * r.s + r.ph) * r.amp + Math.sin(x * r.f * 2.3 - t * r.s * 1.4) * r.amp * .28 + (i - r.lines / 2) * r.gap * (1.15 + tw);
   }
-  const wire = (a, b) => { const x1 = a.x + 30, y1 = a.y + 15, x2 = b.x, y2 = b.y + 15, m = Math.max(18, (x2 - x1) / 2); return [x1, y1, x1 + m, y1, x2 - m, y2, x2, y2]; };
-  const bez = (p, t) => { const u = 1 - t; return [u * u * u * p[0] + 3 * u * u * t * p[2] + 3 * u * t * t * p[4] + t * t * t * p[6], u * u * u * p[1] + 3 * u * u * t * p[3] + 3 * u * t * t * p[5] + t * t * t * p[7]]; };
-
-  function drawFlows(dt, sy) {
-    const night = isNight();
-    const base = night ? '236,232,221' : '21,20,15', run = '255,79,26', ok = night ? '61,220,151' : '15,122,85';
-    // full strength only where the page has empty margins; behind text on smaller screens it stays a whisper
-    const roomy = W > 1320, baseA = (night ? .085 : .075) * (roomy ? 1 : .55);
-    for (const f of flows) {
-      const top = f.nodes[0].y - sy * PAR;
-      const visible = top > -200 && top < H + 200;
-      // keep each workflow "running" now and then
-      f.next -= dt;
-      if (f.run < 0 && f.next <= 0 && visible) { f.run = 0; f.t = 0; }
-      if (f.run >= 0) {
-        f.t += dt * (reduce ? 0 : 1.6);
-        if (f.t >= 1) { f.nodes[f.run].ok = 1; f.run++; f.t = 0; if (f.run >= f.nodes.length) { f.run = -1; f.next = rnd(4, 12); } }
+  function drawRibbons(dt, sy, t) {
+    const night = isNight(), span = H + 520;
+    const ink = night ? '205,214,255' : '60,48,30', hot = '255,96,40';
+    const k = W < 700 ? .55 : 1, step = W < 700 ? 18 : 24;
+    if (night) cx.globalCompositeOperation = 'lighter';
+    for (const r of ribbons) {
+      // ribbons drift past slower than the page (parallax) and wrap around
+      let base = ((r.y0 * span - sy * .32) % span + span) % span - 260;
+      if (base < -260 || base > H + 260) continue;
+      const col = r.hot ? hot : ink;
+      for (let i = 0; i < r.lines; i++) {
+        const edge = 1 - Math.abs(i - r.lines / 2) / (r.lines / 2); // brighter in the middle of the band
+        const a = (night ? .07 : .075) * (.35 + edge) * k * (r.hot ? (night ? 1.25 : 1) : 1);
+        const g = cx.createLinearGradient(0, 0, W, 0);
+        g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.18, `rgba(${col},${a})`); g.addColorStop(.82, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+        cx.strokeStyle = g; cx.lineWidth = 1;
+        cx.beginPath();
+        for (let x = -20; x <= W + 20; x += step) { const y = ribbonY(r, x, i, t, base); x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
+        cx.stroke();
       }
-      if (!visible) continue;
-      const P = n => ({ x: n.x, y: n.y - sy * PAR, n });
-      // wires
-      f.nodes.forEach((n, i) => {
-        if (i === 0) return;
-        const a = P(n.branch ? f.nodes[n.from] : f.nodes[i - 1]), b = P(n);
-        const p = wire(a, b), d = Math.hypot(mouse.x - (a.x + b.x) / 2, mouse.y - (a.y + b.y) / 2), near = Math.max(0, 1 - d / 220);
-        cx.strokeStyle = `rgba(${base},${baseA + near * .12 + (n.ok ? .05 : 0)})`; cx.lineWidth = 1.2;
-        cx.beginPath(); cx.moveTo(p[0], p[1]); cx.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]); cx.stroke();
-        // the item travelling along the wire
-        if (f.run === i) {
-          const [px, py] = bez(p, Math.min(1, f.t * 1.25));
-          const g = cx.createRadialGradient(px, py, 0, px, py, 9);
-          g.addColorStop(0, `rgba(${run},.55)`); g.addColorStop(1, `rgba(${run},0)`);
-          cx.fillStyle = g; cx.beginPath(); cx.arc(px, py, 9, 0, 6.29); cx.fill();
-          cx.fillStyle = `rgba(${run},.8)`; cx.beginPath(); cx.arc(px, py, 1.8, 0, 6.29); cx.fill();
-        }
-      });
-      // nodes
-      f.nodes.forEach((n, i) => {
-        const p = P(n), d = Math.hypot(mouse.x - (p.x + 15), mouse.y - (p.y + 15)), near = Math.max(0, 1 - d / 180);
-        const running = f.run === i && f.t > .55;
-        n.lit += ((running ? 1 : 0) - n.lit) * Math.min(1, dt * 8);
-        if (f.run < 0 && n.ok) n.ok = Math.max(0, n.ok - dt * .35);
-        rr(p.x, p.y, 30, 30, 6, n.trig);
-        cx.fillStyle = night ? `rgba(20,25,34,${.35 + near * .3})` : `rgba(251,249,244,${.35 + near * .4})`;
-        cx.fill();
-        const okA = n.ok * .5, litA = n.lit * .55;
-        cx.strokeStyle = litA > .02 ? `rgba(${run},${baseA + litA})` : okA > .02 ? `rgba(${ok},${baseA + okA})` : `rgba(${base},${baseA * 1.4 + near * .2})`;
-        cx.lineWidth = 1.3; cx.stroke();
-        // a tiny glyph inside: lightning on triggers, a dot grid elsewhere
-        cx.fillStyle = `rgba(${base},${baseA * 1.3 + near * .25})`;
-        if (n.trig) { cx.beginPath(); cx.moveTo(p.x + 17, p.y + 8); cx.lineTo(p.x + 11, p.y + 16); cx.lineTo(p.x + 15, p.y + 16); cx.lineTo(p.x + 13, p.y + 22); cx.lineTo(p.x + 19, p.y + 14); cx.lineTo(p.x + 15, p.y + 14); cx.closePath(); cx.fill(); }
-        else { for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { cx.beginPath(); cx.arc(p.x + 12 + a * 6, p.y + 12 + b * 6, 1.3, 0, 6.29); cx.fill(); } }
-        if (okA > .05) { cx.strokeStyle = `rgba(${ok},${okA + .1})`; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(p.x + 22, p.y + 25); cx.lineTo(p.x + 24.5, p.y + 27.5); cx.lineTo(p.x + 29, p.y + 22); cx.stroke(); }
-      });
+      // pulses running along the middle of the band
+      for (const p of r.pulses) {
+        if (!reduce) p.u = (p.u + p.v * dt) % 1.15;
+        if (p.u > 1) continue;
+        const x = p.u * W, y = ribbonY(r, x, r.lines / 2, t, base);
+        const fade = Math.sin(Math.min(1, p.u) * Math.PI);
+        const rad = 26;
+        const gl = cx.createRadialGradient(x, y, 0, x, y, rad);
+        gl.addColorStop(0, `rgba(${hot},${(night ? .5 : .38) * fade * k})`); gl.addColorStop(1, `rgba(${hot},0)`);
+        cx.fillStyle = gl; cx.beginPath(); cx.arc(x, y, rad, 0, 6.29); cx.fill();
+        // a short comet tail along the curve
+        cx.strokeStyle = `rgba(${hot},${.55 * fade * k})`; cx.lineWidth = 2; cx.lineCap = 'round';
+        cx.beginPath(); for (let j = 0; j <= 8; j++) { const xx = x - j * 9, yy = ribbonY(r, xx, r.lines / 2, t, base); j ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke();
+        cx.fillStyle = `rgba(255,${night ? 230 : 220},200,${.9 * fade * k})`; cx.beginPath(); cx.arc(x, y, 2.2, 0, 6.29); cx.fill();
+      }
     }
+    cx.globalCompositeOperation = 'source-over';
   }
 
   function drawBird(b, t) {
@@ -267,13 +290,14 @@
     cx.clearRect(0, 0, W, H);
     const t = now / 1000;
     drawSky(dt, t);
-    drawFlows(dt, scrollY);
+    drawRibbons(dt, scrollY, t);
+    drawFlows(dt, scrollY, t);
     if (running) raf = requestAnimationFrame(frame);
   }
   resize();
   addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
   // the page grows as images and the work grid load: keep the graph covering it
-  if (window.ResizeObserver) new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - docH) > 300) { docH = h; buildFlows(); } }).observe(document.body);
+  if (window.ResizeObserver) new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - docH) > 300) { docH = h; } }).observe(document.body);
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf); });
   if (reduce) { running = false; frame(performance.now()); addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true }); }
   else raf = requestAnimationFrame(frame);

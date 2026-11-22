@@ -5,6 +5,12 @@ html{background:var(--paper)}
 body{background:transparent}
 .amb-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;display:block}
 
+/* let the background current run down the whole page, not only in a few gaps:
+   sections painted in the page colour become see-through, the tinted bands become slightly see-through */
+section.story,section.build{background:transparent}
+.leak,.reviews,.plans{background:color-mix(in srgb,var(--paper-2) 78%,transparent)}
+.proof,.proc{background:color-mix(in srgb,var(--card) 80%,transparent)}
+
 /* ---------- night: the same site after dark ---------- */
 html[data-theme="night"]{
   --paper:#0B0E14; --paper-2:#111620; --card:#151B26; --ink:#ECE8DD; --ink-2:#C5C1B6; --mute:#8F8C84;
@@ -22,6 +28,23 @@ html[data-theme="night"] .mini-doc,html[data-theme="night"] .mini-chat span:not(
 html[data-theme="night"] .auto-on .task{background:#10241C;border-color:#1F4A38}
 html[data-theme="night"] .case,html[data-theme="night"] .rev,html[data-theme="night"] .svc,html[data-theme="night"] .bl-box{box-shadow:none}
 html[data-theme="night"] img{filter:none}
+
+/* night: the "dark feature" cards use --ink as their background, which turns light at night while their
+   text stays light. Keep them dark (a raised tone) so every line stays readable. */
+html[data-theme="night"] .rev.feature,
+html[data-theme="night"] .trust-card.dark,
+html[data-theme="night"] .sol-grid.ind .sol,
+html[data-theme="night"] .cc.dk:not(.cc-note) .cc-in{background:#1D2533;border-color:#36425A;color:var(--ink)}
+html[data-theme="night"] .sol-grid.ind .sol h2 em{color:var(--ink)}
+html[data-theme="night"] .sol-grid.ind .sol-go{color:var(--ink);border-color:#4A5670}
+html[data-theme="night"] .trust-card.dark .btn{background:#ECE8DD;color:#0B0E14;border-color:#ECE8DD}
+html[data-theme="night"] .trust-card.dark .btn:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+html[data-theme="night"] .trust-card.dark .tag{border-color:#3E4A62}
+/* light chips that stay light at night need dark text */
+html[data-theme="night"] .leak-side button.on small,html[data-theme="night"] .leak-side button.on .ix{color:#5F5B52}
+html[data-theme="night"] .gchip{color:#15140F}
+html[data-theme="night"] .try-tag{background:var(--card);border-color:var(--line-2);color:var(--ink)}
+html[data-theme="night"] .mini-rows div{background:#1B2230;border-color:var(--line-2)}
 /* the editor screenshots and product windows stay as the real tools look */
 
 /* switching themes: the new one grows out of the switch as a circle (ambient.js, View Transitions) */

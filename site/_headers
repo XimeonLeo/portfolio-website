@@ -9,3 +9,14 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+/test
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/test.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/test/*
+  X-Robots-Tag: noindex, nofollow
