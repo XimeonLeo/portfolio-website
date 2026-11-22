@@ -1,0 +1,25 @@
+/* Calendly opens in a panel on the page (book.js), with a branded loading animation until it is ready */
+.book-ov .demo-ov-card{width:min(1060px,100%);height:min(820px,100%);position:relative}
+.book-ov .book-stage{position:relative;flex:1;min-height:0;background:var(--card)}
+.book-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .45s ease}
+.book-ov.ready iframe{opacity:1}
+.book-ov .book-done{margin-left:10px;color:var(--ok);font:600 12.5px var(--mono);opacity:0;transition:opacity .3s}
+.book-ov.booked .book-done{opacity:1}
+
+/* the loader: a calendar whose days light up in a wave, plus a line that changes as it waits */
+.book-load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:22px;padding:24px;text-align:center;transition:opacity .35s ease,visibility .35s}
+.book-ov.ready .book-load{opacity:0;visibility:hidden}
+.book-cal{width:min(300px,78vw);border:1px solid var(--line-2);border-radius:18px;background:var(--paper);padding:16px 16px 18px;box-shadow:0 24px 50px -30px rgba(20,16,10,.45)}
+.book-cal-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.book-cal-top i{width:34px;height:34px;border-radius:10px;background:#FF4F1A;display:grid;place-items:center;color:#fff;font:700 13px var(--mono);font-style:normal}
+.book-cal-top span{flex:1;height:10px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.book-cal-top span::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,79,26,.35),transparent);animation:book-shine 1.4s ease-in-out infinite}
+.book-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.book-days b{aspect-ratio:1;border-radius:50%;background:var(--line);animation:book-day 2.1s ease-in-out infinite;animation-delay:calc(var(--i) * 55ms)}
+.book-days b.free{background:color-mix(in srgb,#FF4F1A 22%,var(--line))}
+.book-load p{margin:0;font:600 15px/1.4 var(--sans);color:var(--ink);min-height:1.4em;transition:opacity .25s}
+.book-load small{display:block;font:500 12px var(--mono);color:var(--mute)}
+.book-load small a{color:var(--signal-ink)}
+@keyframes book-day{0%,60%,100%{transform:scale(1);opacity:.55}30%{transform:scale(.72);opacity:1;background:#FF4F1A}}
+@keyframes book-shine{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){ .book-days b,.book-cal-top span::after{animation:none} }

@@ -50,13 +50,30 @@
   let W = 0, H = 0, DPR = 1, docH = 0;
   const mouse = { x: -999, y: -999 };
   const rnd = (a, b) => a + Math.random() * (b - a);
+  // quality: 1 = full, drops to .5 / .3 by itself when frames get slow (see frame())
+  let Q = 1;
+  // soft glows are drawn once into small images and stamped, instead of building gradients every frame
+  const sprites = {};
+  function glow(rgb) {
+    if (sprites[rgb]) return sprites[rgb];
+    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return (sprites[rgb] = c);
+  }
+  function cloudSprite() {
+    if (sprites.cloud) return sprites.cloud;
+    const c = document.createElement('canvas'); c.width = 200; c.height = 110; const g = c.getContext('2d');
+    g.filter = 'blur(10px)'; g.fillStyle = '#fff'; g.beginPath();
+    [[60, 60, 24], [86, 50, 28], [114, 60, 22], [88, 68, 24]].forEach(([x, y, r]) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.29); });
+    g.fill(); return (sprites.cloud = c);
+  }
 
   /* the data current: soft particles drifting along slow flowing curves across the whole page.
      They curl around the cursor, stretch into streaks when the page scrolls, and now and then one
      carries an orange spark. Night: they glow like fireflies. */
   let parts = [], lastSY = scrollY, scrollV = 0;
   function buildFlows() {
-    const n = Math.round(Math.min(170, Math.max(50, W * H / 9000)));
+    const n = Math.round(Math.min(90, Math.max(28, W * H / 15000)) * (Q < 1 ? .55 : 1));
     parts = Array.from({ length: n }, () => newPart(true));
   }
   function newPart(anywhere) {
@@ -96,14 +113,13 @@
       const tx = p.x - p.vx * sl, ty = p.y - p.vy * sl + sv * sl * .06;
       cx.strokeStyle = `rgba(${col},${al})`; cx.lineWidth = p.r;
       cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(p.x, p.y); cx.stroke();
-      if (night || p.spark) {
-        const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
-        g.addColorStop(0, `rgba(${col},${al * .5})`); g.addColorStop(1, `rgba(${col},0)`);
-        cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 5, 0, 6.29); cx.fill();
+      if ((night || p.spark) && Q > .4) {
+        const R = p.r * 5; cx.globalAlpha = Math.min(1, al * .5);
+        cx.drawImage(glow(col), p.x - R, p.y - R, R * 2, R * 2); cx.globalAlpha = 1;
       }
     }
     // faint threads between close neighbours near the cursor: the "network" forms where you look
-    if (mouse.x > -100) {
+    if (mouse.x > -100 && Q >= 1) {
       const close = parts.filter(p => Math.hypot(mouse.x - p.x, mouse.y - p.y) < 200);
       cx.lineWidth = .7;
       for (let i = 0; i < close.length; i++) for (let j = i + 1; j < close.length; j++) {
@@ -121,12 +137,12 @@
     flip(t) { if (t !== this.mode) { this.mode = t; this.fade = 0; this.birds = []; this.meteor = null; this.nextBirds = rnd(1, 3); this.nextMeteor = rnd(2, 6); } },
   };
   function buildSky() {
-    sky.stars = Array.from({ length: Math.round(Math.min(220, W * H / 7000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: rnd(.4, 1.5), a: rnd(.25, .9), s: rnd(.6, 2.2), p: Math.random() * 6.3 }));
+    sky.stars = Array.from({ length: Math.round(Math.min(140, W * H / 9000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: rnd(.4, 1.5), a: rnd(.25, .9), s: rnd(.6, 2.2), p: Math.random() * 6.3 }));
     sky.clouds = Array.from({ length: 2 }, (_, i) => ({ x: rnd(0, W), y: rnd(110, H * .3), s: rnd(.8, 1.2), v: rnd(4, 8) * (i % 2 ? 1 : .7) }));
   }
 
   function resize() {
-    DPR = Math.min(2, devicePixelRatio || 1);
+    DPR = Math.min(1.5, devicePixelRatio || 1);
     W = innerWidth; H = innerHeight;
     cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -136,9 +152,9 @@
 
   /* silk ribbons: bands of fine lines sweeping across the page, slowly twisting, carrying glowing pulses */
   const ribbons = [
-    { y0: .22, amp: 70, f: .0032, s: .22, ph: 0, lines: 14, gap: 4.2, hot: false },
-    { y0: .62, amp: 95, f: .0022, s: -.16, ph: 2.1, lines: 18, gap: 3.6, hot: true },
-    { y0: 1.05, amp: 60, f: .0041, s: .27, ph: 4.2, lines: 11, gap: 5, hot: false },
+    { y0: .22, amp: 70, f: .0032, s: .22, ph: 0, lines: 8, gap: 6, hot: false },
+    { y0: .62, amp: 95, f: .0022, s: -.16, ph: 2.1, lines: 10, gap: 5.4, hot: true },
+    { y0: 1.05, amp: 60, f: .0041, s: .27, ph: 4.2, lines: 6, gap: 7, hot: false },
   ].map(r => ({ ...r, pulses: [{ u: Math.random(), v: rnd(.05, .09) }, { u: Math.random(), v: rnd(.04, .07) }] }));
   function ribbonY(r, x, i, t, base) {
     const tw = Math.sin(x * .0016 + t * .35 + r.ph) ; // the twist: lines bunch up and fan out
@@ -147,23 +163,27 @@
   function drawRibbons(dt, sy, t) {
     const night = isNight(), span = H + 520;
     const ink = night ? '205,214,255' : '60,48,30', hot = '255,96,40';
-    const k = W < 700 ? .55 : 1, step = W < 700 ? 18 : 24;
+    const k = W < 700 ? .55 : 1, step = W < 700 ? 30 : 34;
     if (night) cx.globalCompositeOperation = 'lighter';
     for (const r of ribbons) {
       // ribbons drift past slower than the page (parallax) and wrap around
       let base = ((r.y0 * span - sy * .32) % span + span) % span - 260;
       if (base < -260 || base > H + 260) continue;
-      const col = r.hot ? hot : ink;
-      for (let i = 0; i < r.lines; i++) {
+      const col = r.hot ? hot : ink, key = W + col;
+      if (r.key !== key) { // one fade-at-the-ends gradient per ribbon, rebuilt only on resize or theme change
+        r.key = key; r.grad = cx.createLinearGradient(0, 0, W, 0);
+        r.grad.addColorStop(0, `rgba(${col},0)`); r.grad.addColorStop(.18, `rgba(${col},1)`); r.grad.addColorStop(.82, `rgba(${col},1)`); r.grad.addColorStop(1, `rgba(${col},0)`);
+      }
+      cx.strokeStyle = r.grad; cx.lineWidth = 1.1;
+      const every = Q >= 1 ? 1 : 2;
+      for (let i = 0; i < r.lines; i += every) {
         const edge = 1 - Math.abs(i - r.lines / 2) / (r.lines / 2); // brighter in the middle of the band
-        const a = (night ? .07 : .075) * (.35 + edge) * k * (r.hot ? (night ? 1.25 : 1) : 1);
-        const g = cx.createLinearGradient(0, 0, W, 0);
-        g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(.18, `rgba(${col},${a})`); g.addColorStop(.82, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
-        cx.strokeStyle = g; cx.lineWidth = 1;
+        cx.globalAlpha = (night ? .1 : .1) * (.35 + edge) * k * (r.hot ? (night ? 1.25 : 1) : 1);
         cx.beginPath();
         for (let x = -20; x <= W + 20; x += step) { const y = ribbonY(r, x, i, t, base); x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
         cx.stroke();
       }
+      cx.globalAlpha = 1;
       // pulses running along the middle of the band
       for (const p of r.pulses) {
         if (!reduce) p.u = (p.u + p.v * dt) % 1.15;
@@ -171,9 +191,7 @@
         const x = p.u * W, y = ribbonY(r, x, r.lines / 2, t, base);
         const fade = Math.sin(Math.min(1, p.u) * Math.PI);
         const rad = 26;
-        const gl = cx.createRadialGradient(x, y, 0, x, y, rad);
-        gl.addColorStop(0, `rgba(${hot},${(night ? .5 : .38) * fade * k})`); gl.addColorStop(1, `rgba(${hot},0)`);
-        cx.fillStyle = gl; cx.beginPath(); cx.arc(x, y, rad, 0, 6.29); cx.fill();
+        cx.globalAlpha = (night ? .5 : .38) * fade * k; cx.drawImage(glow(hot), x - rad, y - rad, rad * 2, rad * 2); cx.globalAlpha = 1;
         // a short comet tail along the curve
         cx.strokeStyle = `rgba(${hot},${.55 * fade * k})`; cx.lineWidth = 2; cx.lineCap = 'round';
         cx.beginPath(); for (let j = 0; j <= 8; j++) { const xx = x - j * 9, yy = ribbonY(r, xx, r.lines / 2, t, base); j ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke();
@@ -227,10 +245,7 @@
       // soft clouds drifting
       for (const k of sky.clouds) {
         k.x += k.v * dt * (reduce ? 0 : 1); if (k.x - 140 * k.s > W) k.x = -160 * k.s;
-        // one soft shape, not separate blobs
-        cx.save(); cx.filter = 'blur(10px)'; cx.fillStyle = `rgba(255,255,255,${.28 * sky.fade})`; cx.beginPath();
-        [[0, 0, 24], [26, -10, 28], [54, 0, 22], [28, 8, 24]].forEach(([dx, dy, r]) => { cx.moveTo(k.x + dx * k.s + r * k.s, k.y + dy * k.s); cx.arc(k.x + dx * k.s, k.y + dy * k.s, r * k.s, 0, 6.29); });
-        cx.fill(); cx.restore();
+        cx.globalAlpha = .28 * sky.fade; cx.drawImage(cloudSprite(), k.x - 60 * k.s, k.y - 60 * k.s, 200 * k.s, 110 * k.s); cx.globalAlpha = 1;
       }
       // birds: a small flock now and then
       sky.nextBirds -= dt;
@@ -286,7 +301,10 @@
 
   let last = performance.now(), running = true, raf = 0;
   function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
+    // watch the frame time: if this computer struggles, quietly use less detail
+    frame.avg = (frame.avg || .016) * .95 + Math.min(.1, raw) * .05;
+    if ((frame.n = (frame.n || 0) + 1) > 90 && frame.avg > .024 && Q > .3) { Q = Q >= 1 ? .5 : .3; frame.n = 0; buildFlows(); }
     cx.clearRect(0, 0, W, H);
     const t = now / 1000;
     drawSky(dt, t);
