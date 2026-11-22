@@ -96,7 +96,7 @@ export function createApi({ store, password, secret }) {
   }
 
   async function login(req, ip) {
-    if (!password) return json(503, { error: 'The door is not set up yet. Add ADMIN_PASSWORD in the site settings on Netlify.' });
+    if (!password) return json(503, { error: 'The door is not set up yet. Add the ADMIN_PASSWORD secret in Cloudflare.' });
     const who = sha('ip:' + (ip || 'unknown')).toString('hex').slice(0, 16), now = Date.now();
     const fails = (await store.get('login-fails')) || {};
     for (const k of Object.keys(fails)) if (fails[k].until < now && now - fails[k].at > LOCK_MS) delete fails[k];

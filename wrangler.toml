@@ -1,0 +1,15 @@
+# Cloudflare Pages settings for the portfolio (replaces netlify.toml for hosting).
+# Deploy: node github/publish.mjs "what changed" --deploy   (or: npx wrangler@3 pages deploy)
+name = "simeononabowale"
+pages_build_output_dir = "site"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The door's saved settings, portfolio order and uploaded media (was Netlify Blobs)
+[[kv_namespaces]]
+binding = "PORTFOLIO"
+id = "941a3ccd6c2a42478a94660e913f0b02"
+
+# www and simeononabowale.pages.dev forward (301) to this address (see functions/_middleware.js)
+[vars]
+CANONICAL_HOST = "simeononabowale.dev"
