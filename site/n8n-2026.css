@@ -1,0 +1,67 @@
+/* n8n 2026 look (TEST PAGE ONLY until approved). Loaded after motion.css + builder.css; every rule is scoped to html.n8n-2026, set by n8n-2026.js.
+   Matches n8n.io (Nov 2026): soft grey rounded-square nodes, dot handles, thin grey curves, the run path lighting up pink, mono node-type labels, a black "+" at the end. */
+.n8n-2026{--n8p:#FF91AC;--n8p-d:#E2577F;--n8-ink:#1F1F1F;--n8-line:#C9C9C9;--n8-node:#F4F4F4;--n8-bd:#D6D6D6}
+
+/* canvas */
+.n8n-2026 .t-n8n .ed-canvas{background-color:#FAFAFA;background-image:radial-gradient(#D4D4D4 1px,transparent 1px);background-size:16px 16px}
+.n8n-2026 .t-n8n .ed-chrome .c-btn.solid{background:var(--n8-ink);border-color:var(--n8-ink)}
+
+/* wires: thin grey curves, no arrowheads (n8n now joins at a dot) */
+.n8n-2026 .t-n8n .ew{stroke:var(--n8-line);stroke-width:1.5;marker-end:none}
+.n8n-2026 .t-n8n .ew.lit{stroke:var(--n8p);stroke-width:2}
+.n8n-2026 .t-n8n .ew-flow{stroke:var(--n8p-d);stroke-width:2}
+.n8n-2026 .t-n8n .ew-items{fill:var(--n8p-d)}
+.n8n-2026 .t-n8n .ew-lab{fill:#8A8A8A;font-family:var(--mono)}
+
+/* node face */
+.n8n-2026 .t-n8n .n8-face{background:var(--n8-node);border:1px solid var(--n8-bd);border-radius:14px;box-shadow:none;transition:border-color .3s,box-shadow .3s,background .3s}
+.n8n-2026 .t-n8n .n8.trig .n8-face{border-radius:45px 14px 14px 45px}
+.n8n-2026 .t-n8n .n8-face .lg{transform:scale(.88)}
+.n8n-2026 .t-n8n .n8 .bolt{color:var(--n8p-d)}
+.n8n-2026 .t-n8n .n8 .bolt svg{fill:var(--n8p-d)}
+
+/* labels: name in the site font, node type in mono underneath */
+.n8n-2026 .t-n8n .n8-lbl{top:98px;width:160px}
+.n8n-2026 .t-n8n .n8-lbl b{font-size:13.5px;font-weight:600;color:var(--n8-ink);letter-spacing:-.005em}
+.n8n-2026 .t-n8n .n8-lbl small{display:block;margin-top:3px;font:500 10.5px/1.3 var(--mono);color:#8A8A8A;letter-spacing:.01em}
+
+/* handles (replay editor; the builder draws its own .h-in/.h-out, restyled below) */
+.n8n-2026 .h2-in,.n8n-2026 .h2-out{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#303030;pointer-events:none;transition:background .3s}
+.n8n-2026 .h2-in{left:-4px}.n8n-2026 .h2-out{right:-4px}
+.n8n-2026 .t-n8n .h-in{left:-4px;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#303030}
+.n8n-2026 .t-n8n .h-out{right:-4px;width:7px;height:7px;margin-top:-3.5px;border:0;background:#303030}
+.n8n-2026 .t-n8n .h-out.o1{top:calc(50% - 16px)}.n8n-2026 .t-n8n .h-out.o2{top:calc(50% + 16px)}
+.n8n-2026 .t-n8n .h-out em{left:12px;top:-5px;font:500 10px var(--mono)}
+
+/* the black "+" after the last step */
+.n8n-2026 .h2-plus{position:absolute;left:100%;top:50%;margin-left:4px;width:40px;height:1.5px;margin-top:-.75px;background:var(--n8-line);pointer-events:none}
+.n8n-2026 .h2-plus b,.n8n-2026 .t-n8n .h-plus b{position:absolute;right:-22px;top:-10.5px;width:22px;height:22px;border-radius:6px;border:0;background:var(--n8-ink);color:#fff;display:grid;place-items:center;font:500 15px/1 var(--sans)}
+.n8n-2026 .t-n8n .h-plus{height:1.5px;background:var(--n8-line)}
+
+/* running / done: the active path turns pink, finished steps keep a quiet check */
+.n8n-2026 .t-n8n .n8.running .n8-face{border-color:var(--n8p-d);background:#FFF5F8;box-shadow:0 0 0 4px rgba(255,145,172,.28)}
+.n8n-2026 .t-n8n .n8.done .n8-face{border-color:var(--n8p);background:#fff}
+.n8n-2026 .t-n8n .n8.running .h2-in,.n8n-2026 .t-n8n .n8.running .h2-out,.n8n-2026 .t-n8n .n8.done .h2-in,.n8n-2026 .t-n8n .n8.done .h2-out,
+.n8n-2026 .t-n8n .n8.done .h-in,.n8n-2026 .t-n8n .n8.done .h-out{background:var(--n8p-d)}
+.n8n-2026 .t-n8n .n8 .spin{border-color:var(--n8p-d);border-right-color:transparent}
+.n8n-2026 .t-n8n .n8 .ck{color:#1C9C5E}
+.n8n-2026 .en.sel .n8-face{box-shadow:0 0 0 3px rgba(226,87,127,.45)}
+
+/* AI Agent node: sub-ports for the model, memory and tools, with dashed stubs */
+.n8n-2026 .t-n8n .n8-agent .n8-face{width:150px;margin-left:-30px}
+.n8n-2026 .t-n8n .n8-agent .n8-lbl{top:132px}
+.n8n-2026 .ag-ports{position:absolute;left:6px;right:6px;top:100%;height:34px;display:flex;justify-content:space-between;pointer-events:none}
+.n8n-2026 .ag-ports i{position:relative;flex:1;display:flex;flex-direction:column;align-items:center}
+.n8n-2026 .ag-ports i::before{content:"";width:7px;height:7px;margin-top:-4px;transform:rotate(45deg);background:#303030}
+.n8n-2026 .ag-ports i::after{content:"";flex:1;width:0;border-left:1.5px dashed var(--n8-line);margin-top:2px}
+.n8n-2026 .ag-ports em{position:absolute;top:6px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 9.5px var(--mono);font-style:normal;color:#8A8A8A;background:#FAFAFA;padding:0 2px}
+.n8n-2026 .t-n8n .n8-agent.running .ag-ports i::before,.n8n-2026 .t-n8n .n8-agent.done .ag-ports i::before{background:var(--n8p-d)}
+
+/* footer button + toast follow the new look */
+.n8n-2026 .t-n8n .f-btn.f-n8{background:var(--n8-ink)}
+.n8n-2026 .t-n8n.busy .f-btn.f-n8{background:var(--n8p-d)}
+.n8n-2026 .t-n8n .f-stat.is-run{color:var(--n8p-d)}
+.n8n-2026 .t-n8n .ed-toast{font-family:var(--sans)}
+
+/* the logo is wider than it is tall: let it spill sideways out of its 24px box */
+.n8n-2026 svg.lg{overflow:visible}
