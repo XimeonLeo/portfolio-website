@@ -71,24 +71,9 @@ html[data-theme="night"] .theme-btn{background:#151B26}
 @media (max-width:1180px){ .theme-btn{order:1;margin-left:auto} .nav .menu-btn{order:1;margin-left:0} .nav .btn.nav-cta{order:2} }
 @media (max-width:860px){ .nav-bar{gap:10px} }
 
-/* ---------- cursor: a dot that follows exactly, a ring that catches up ---------- */
-html.has-cursor,html.has-cursor *{cursor:none !important}
-html.has-cursor input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),html.has-cursor textarea,html.has-cursor [contenteditable="true"]{cursor:text !important}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;opacity:0;transition:opacity .3s}
-html.cur-on .cur-dot,html.cur-on .cur-ring{opacity:1}
-html.cur-text .cur-dot,html.cur-text .cur-ring{opacity:0}
-.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;mix-blend-mode:difference}
-.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px}
-.cur-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--signal);transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .3s,border-color .3s}
-.cur-ring span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:0;white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
-html.cur-hot .cur-ring::before{transform:scale(1.5);background:rgba(255,79,26,.10)}
-html.cur-label .cur-ring::before{transform:scale(2.2);background:var(--signal);border-color:var(--signal)}
-html.cur-label .cur-ring span{opacity:1;transform:translate(-50%,-50%) scale(1)}
-html.cur-label .cur-dot{opacity:0}
-html.cur-down .cur-ring::before{transform:scale(.8)}
-html.cur-down.cur-hot .cur-ring::before{transform:scale(1.25)}
-.cur-ping{position:fixed;z-index:2147482999;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:1.5px solid var(--signal);pointer-events:none;animation:cur-ping .6s ease-out forwards}
-@keyframes cur-ping{to{transform:scale(6);opacity:0}}
+/* ---------- pointer: the normal system cursor, plus a small tag beside it over work cards ---------- */
+.cur-tag{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;padding:5px 9px;border-radius:999px;background:var(--signal);color:#fff;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;scale:.85;transition:opacity .2s,scale .2s}
+html.cur-label .cur-tag{opacity:1;scale:1}
 
-@media (prefers-reduced-motion:reduce){ .cur-ring::before,.cur-ring span,.theme-btn svg{transition:none} .cur-ping{display:none} }
-@media print{ .amb-canvas,.cur-dot,.cur-ring{display:none} }
+@media (prefers-reduced-motion:reduce){ .cur-tag,.theme-btn svg{transition:none} }
+@media print{ .amb-canvas,.cur-tag{display:none} }

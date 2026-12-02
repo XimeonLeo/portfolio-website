@@ -68,66 +68,46 @@
     g.fill(); return (sprites.cloud = c);
   }
 
-  /* the data current: soft particles drifting along slow flowing curves across the whole page.
-     They curl around the cursor, stretch into streaks when the page scrolls, and now and then one
-     carries an orange spark. Night: they glow like fireflies. */
-  let parts = [], lastSY = scrollY, scrollV = 0;
+  /* the data current, now a whisper: a few tiny dots drifting very slowly along soft curves.
+     They don't react to the cursor or to scrolling, so nothing moves in the corner of your eye. */
+  let parts = [];
   function buildFlows() {
-    const n = Math.round(Math.min(90, Math.max(28, W * H / 15000)) * (Q < 1 ? .55 : 1));
+    const n = Math.round(Math.min(34, Math.max(12, W * H / 42000)));
     parts = Array.from({ length: n }, () => newPart(true));
   }
   function newPart(anywhere) {
     return { x: anywhere ? Math.random() * W : -10, y: Math.random() * H, vx: 0, vy: 0,
-      r: rnd(1.1, 2.6), a: rnd(.35, 1), spark: Math.random() < .07, age: anywhere ? rnd(0, 10) : 0, max: rnd(7, 15), life: rnd(0, 6.3), sp: rnd(.7, 1.3), o: rnd(-.6, .6) };
+      r: rnd(.8, 1.7), a: rnd(.5, 1), spark: Math.random() < .06, age: anywhere ? rnd(0, 14) : 0, max: rnd(12, 22), sp: rnd(.7, 1.2), o: rnd(-.6, .6) };
   }
   // a smooth, slowly changing direction field (cheap layered waves, no noise library)
-  const angleAt = (x, y, t) => Math.sin(x * .0019 + t * .07) * 1.3 + Math.cos(y * .0024 - t * .05) * 1.1 + Math.sin((x - y) * .0009 + t * .03) * .9;
-  function drawFlows(dt, sy, t) {
+  const angleAt = (x, y, t) => Math.sin(x * .0019 + t * .05) * 1.3 + Math.cos(y * .0024 - t * .04) * 1.1 + Math.sin((x - y) * .0009 + t * .02) * .9;
+  function drawFlows(dt, t) {
     const night = isNight();
-    const dy = sy - lastSY; lastSY = sy;
-    scrollV += ((dt > 0 ? dy / dt : 0) - scrollV) * Math.min(1, dt * 6);
-    const sv = Math.max(-2400, Math.min(2400, scrollV));
     const ink = night ? '226,232,255' : '40,34,24', spark = '255,106,50';
-    const k = W < 700 ? .6 : 1; // phones: softer, text sits everywhere there
-    if (night) cx.globalCompositeOperation = 'lighter';
-    cx.lineCap = 'round';
+    const k = W < 700 ? .7 : 1;
     for (const p of parts) {
-      const ang = angleAt(p.x, p.y + sy * .35, t) + p.o;
-      let fx = Math.cos(ang) * 22 + 14, fy = Math.sin(ang) * 22;
-      // the cursor: a gentle whirl, pulling particles into an orbit
-      const mx = mouse.x - p.x, my = mouse.y - p.y, d2 = mx * mx + my * my;
-      let near = 0;
-      if (d2 < 48000) { const d = Math.sqrt(d2) || 1; near = 1 - d / 219; fx += (-my / d * 120 + mx / d * 28) * near; fy += (mx / d * 120 + my / d * 28) * near; }
-      const e = Math.min(1, dt * 2.2);
-      p.vx += (fx * p.sp - p.vx) * e; p.vy += (fy * p.sp - p.vy) * e;
-      if (!reduce) { p.x += p.vx * dt; p.y += p.vy * dt - dy * .35; }
-      p.life += dt; p.age += dt;
+      const ang = angleAt(p.x, p.y, t) + p.o;
+      const e = Math.min(1, dt * 1.5);
+      p.vx += ((Math.cos(ang) * 7 + 4) * p.sp - p.vx) * e; p.vy += (Math.sin(ang) * 7 * p.sp - p.vy) * e;
+      if (!reduce) { p.x += p.vx * dt; p.y += p.vy * dt; }
+      p.age += dt;
       if (p.age > p.max) { Object.assign(p, newPart(true)); p.age = 0; }
-      if (p.x > W + 20 || p.x < -30 || p.y < -40 || p.y > H + 40) { Object.assign(p, newPart(false)); if (dy > 4) { p.x = Math.random() * W; p.y = H + 20; } else if (dy < -4) { p.x = Math.random() * W; p.y = -20; } }
-      const tw = (.65 + .35 * Math.sin(p.life * 1.7)) * Math.sin(Math.min(1, p.age / p.max) * Math.PI);
-      let al = (night ? .5 : .42) * p.a * tw * k + near * (night ? .45 : .35);
-      const col = p.spark ? spark : ink;
-      if (p.spark) al = Math.min(1, al * (night ? 1.7 : 2.2));
-      // streak: longer when the page is scrolling or the particle is fast
-      const sl = .16 + Math.min(.5, Math.abs(sv) / 3000);
-      const tx = p.x - p.vx * sl, ty = p.y - p.vy * sl + sv * sl * .06;
-      cx.strokeStyle = `rgba(${col},${al})`; cx.lineWidth = p.r;
-      cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(p.x, p.y); cx.stroke();
-      if ((night || p.spark) && Q > .4) {
-        const R = p.r * 5; cx.globalAlpha = Math.min(1, al * .5);
-        cx.drawImage(glow(col), p.x - R, p.y - R, R * 2, R * 2); cx.globalAlpha = 1;
-      }
+      if (p.x > W + 20 || p.x < -30 || p.y < -40 || p.y > H + 40) Object.assign(p, newPart(false));
+      // fade in and out over its life, never a hard pop
+      const life = Math.sin(Math.min(1, p.age / p.max) * Math.PI);
+      const al = (p.spark ? (night ? .16 : .13) : (night ? .11 : .08)) * p.a * life * k;
+      cx.fillStyle = `rgba(${p.spark ? spark : ink},${al})`;
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.29); cx.fill();
     }
-    // faint threads between close neighbours near the cursor: the "network" forms where you look
-    if (mouse.x > -100 && Q >= 1) {
-      const close = parts.filter(p => Math.hypot(mouse.x - p.x, mouse.y - p.y) < 200);
-      cx.lineWidth = .7;
-      for (let i = 0; i < close.length; i++) for (let j = i + 1; j < close.length; j++) {
-        const a = close[i], b = close[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 70) { cx.strokeStyle = `rgba(${night ? '255,138,92' : '255,79,26'},${(1 - d / 70) * (night ? .28 : .22)})`; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
-      }
-    }
-    cx.globalCompositeOperation = 'source-over';
+  }
+
+  /* a soft, faint warm light under the pointer (the real cursor stays as it is) */
+  function drawSpot() {
+    if (mouse.x < -100) return;
+    const R = 280;
+    cx.globalAlpha = isNight() ? .07 : .05;
+    cx.drawImage(glow('255,120,60'), mouse.x - R, mouse.y - R, R * 2, R * 2);
+    cx.globalAlpha = 1;
   }
 
   /* sky */
@@ -142,7 +122,7 @@
   }
 
   function resize() {
-    DPR = Math.min(1.5, devicePixelRatio || 1);
+    DPR = 1; // a faint background doesn't need retina sharpness; far less work per frame
     W = innerWidth; H = innerHeight;
     cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -151,13 +131,13 @@
   }
 
   /* silk ribbons: bands of fine lines sweeping across the page, slowly twisting, carrying glowing pulses */
+  // toned down: two thin bands, no glowing pulses, slower twist, barely there
   const ribbons = [
-    { y0: .22, amp: 70, f: .0032, s: .22, ph: 0, lines: 8, gap: 6, hot: false },
-    { y0: .62, amp: 95, f: .0022, s: -.16, ph: 2.1, lines: 10, gap: 5.4, hot: true },
-    { y0: 1.05, amp: 60, f: .0041, s: .27, ph: 4.2, lines: 6, gap: 7, hot: false },
-  ].map(r => ({ ...r, pulses: [{ u: Math.random(), v: rnd(.05, .09) }, { u: Math.random(), v: rnd(.04, .07) }] }));
+    { y0: .3, amp: 80, f: .0024, s: .08, ph: 0, lines: 6, gap: 6, hot: false },
+    { y0: .85, amp: 70, f: .0028, s: -.06, ph: 2.1, lines: 6, gap: 6, hot: true },
+  ].map(r => ({ ...r, pulses: [] }));
   function ribbonY(r, x, i, t, base) {
-    const tw = Math.sin(x * .0016 + t * .35 + r.ph) ; // the twist: lines bunch up and fan out
+    const tw = Math.sin(x * .0016 + t * .12 + r.ph) ; // the twist: lines bunch up and fan out
     return base + Math.sin(x * r.f + t * r.s + r.ph) * r.amp + Math.sin(x * r.f * 2.3 - t * r.s * 1.4) * r.amp * .28 + (i - r.lines / 2) * r.gap * (1.15 + tw);
   }
   function drawRibbons(dt, sy, t) {
@@ -167,7 +147,7 @@
     if (night) cx.globalCompositeOperation = 'lighter';
     for (const r of ribbons) {
       // ribbons drift past slower than the page (parallax) and wrap around
-      let base = ((r.y0 * span - sy * .32) % span + span) % span - 260;
+      let base = ((r.y0 * span - sy * .12) % span + span) % span - 260;
       if (base < -260 || base > H + 260) continue;
       const col = r.hot ? hot : ink, key = W + col;
       if (r.key !== key) { // one fade-at-the-ends gradient per ribbon, rebuilt only on resize or theme change
@@ -178,7 +158,7 @@
       const every = Q >= 1 ? 1 : 2;
       for (let i = 0; i < r.lines; i += every) {
         const edge = 1 - Math.abs(i - r.lines / 2) / (r.lines / 2); // brighter in the middle of the band
-        cx.globalAlpha = (night ? .1 : .1) * (.35 + edge) * k * (r.hot ? (night ? 1.25 : 1) : 1);
+        cx.globalAlpha = (night ? .035 : .03) * (.35 + edge) * k;
         cx.beginPath();
         for (let x = -20; x <= W + 20; x += step) { const y = ribbonY(r, x, i, t, base); x < 0 ? cx.moveTo(x, y) : cx.lineTo(x, y); }
         cx.stroke();
@@ -226,7 +206,8 @@
   function drawSky(dt, t) {
     sky.fade = Math.min(1, sky.fade + dt * 1.2);
     sky.dim += (sky.dimTo - sky.dim) * Math.min(1, dt * 3);
-    const spot = sunSpot(), night = sky.mode === 'night', a = sky.fade * sky.dim * spot.soft;
+    // .35: the sun and moon are now a faint hint, not a feature
+    const spot = sunSpot(), night = sky.mode === 'night', a = sky.fade * sky.dim * spot.soft * .35;
     const { x: sx, y: syy } = spot;
     cx.save(); cx.translate(sx, syy); cx.scale(spot.k, spot.k); cx.translate(-sx, -syy);
     if (!night) {
@@ -245,11 +226,11 @@
       // soft clouds drifting
       for (const k of sky.clouds) {
         k.x += k.v * dt * (reduce ? 0 : 1); if (k.x - 140 * k.s > W) k.x = -160 * k.s;
-        cx.globalAlpha = .28 * sky.fade; cx.drawImage(cloudSprite(), k.x - 60 * k.s, k.y - 60 * k.s, 200 * k.s, 110 * k.s); cx.globalAlpha = 1;
+        cx.globalAlpha = .08 * sky.fade; cx.drawImage(cloudSprite(), k.x - 60 * k.s, k.y - 60 * k.s, 200 * k.s, 110 * k.s); cx.globalAlpha = 1;
       }
       // birds: a small flock now and then
       sky.nextBirds -= dt;
-      if (sky.nextBirds <= 0 && !reduce) {
+      if (false && sky.nextBirds <= 0 && !reduce) { // birds off: they pulled the eye away from the content
         const n = 2 + Math.floor(Math.random() * 4), y = rnd(70, H * .42), v = rnd(38, 60), dir = Math.random() < .7 ? 1 : -1, s = rnd(.8, 1.2);
         for (let i = 0; i < n; i++) sky.birds.push({ x: dir > 0 ? -30 - i * rnd(18, 30) : W + 30 + i * rnd(18, 30), y: y + rnd(-18, 18) + (i % 2) * 10, v: v * rnd(.92, 1.08) * dir, s: s * rnd(.75, 1), f: rnd(7, 10), p: Math.random() * 6, dy: rnd(-3, 3) });
         sky.nextBirds = rnd(9, 18);
@@ -260,7 +241,7 @@
       cx.restore();
       // stars
       for (const s of sky.stars) {
-        const tw = reduce ? s.a : s.a * (.55 + .45 * Math.sin(t * s.s + s.p));
+        const tw = .35 * (reduce ? s.a : s.a * (.7 + .3 * Math.sin(t * s.s * .5 + s.p)));
         cx.fillStyle = `rgba(236,232,221,${tw * sky.fade})`; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.29); cx.fill();
         if (s.r > 1.3) { cx.strokeStyle = `rgba(236,232,221,${tw * sky.fade * .35})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(s.x - 4, s.y); cx.lineTo(s.x + 4, s.y); cx.moveTo(s.x, s.y - 4); cx.lineTo(s.x, s.y + 4); cx.stroke(); }
       }
@@ -283,11 +264,11 @@
       cx.restore(); cx.restore();
       // the occasional meteor
       sky.nextMeteor -= dt;
-      if (!sky.meteor && sky.nextMeteor <= 0 && !reduce) { sky.meteor = { x: rnd(W * .35, W * 1.05), y: rnd(-20, H * .25), vx: -rnd(520, 760), vy: rnd(220, 330), life: 0, max: rnd(.8, 1.3) }; sky.nextMeteor = rnd(7, 18); }
+      if (!sky.meteor && sky.nextMeteor <= 0 && !reduce) { sky.meteor = { x: rnd(W * .35, W * 1.05), y: rnd(-20, H * .25), vx: -rnd(520, 760), vy: rnd(220, 330), life: 0, max: rnd(.8, 1.3) }; sky.nextMeteor = rnd(25, 50); }
       const me = sky.meteor;
       if (me) {
         me.life += dt; me.x += me.vx * dt; me.y += me.vy * dt;
-        const k = me.life / me.max, alpha = Math.sin(Math.min(1, k) * Math.PI) * sky.fade, len = 120;
+        const k = me.life / me.max, alpha = Math.sin(Math.min(1, k) * Math.PI) * sky.fade * .35, len = 120;
         const nx = me.vx / Math.hypot(me.vx, me.vy), ny = me.vy / Math.hypot(me.vx, me.vy);
         const tail = cx.createLinearGradient(me.x, me.y, me.x - nx * len, me.y - ny * len);
         tail.addColorStop(0, `rgba(255,248,230,${alpha})`); tail.addColorStop(1, 'rgba(255,248,230,0)');
@@ -300,17 +281,18 @@
   }
 
   let last = performance.now(), running = true, raf = 0;
+  // the background moves so slowly that ~30 frames a second is plenty; this leaves the browser
+  // free to keep scrolling smooth
   function frame(now) {
-    const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now;
-    // watch the frame time: if this computer struggles, quietly use less detail
-    frame.avg = (frame.avg || .016) * .95 + Math.min(.1, raw) * .05;
-    if ((frame.n = (frame.n || 0) + 1) > 90 && frame.avg > .024 && Q > .3) { Q = Q >= 1 ? .5 : .3; frame.n = 0; buildFlows(); }
+    if (running) raf = requestAnimationFrame(frame);
+    if (running && now - last < 32) return;
+    const dt = Math.min(.08, (now - last) / 1000); last = now;
     cx.clearRect(0, 0, W, H);
     const t = now / 1000;
     drawSky(dt, t);
     drawRibbons(dt, scrollY, t);
-    drawFlows(dt, scrollY, t);
-    if (running) raf = requestAnimationFrame(frame);
+    drawFlows(dt, t);
+    drawSpot();
   }
   resize();
   addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
@@ -320,41 +302,27 @@
   if (reduce) { running = false; frame(performance.now()); addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true }); }
   else raf = requestAnimationFrame(frame);
 
-  /* ---------------- cursor ---------------- */
+  /* ---------------- pointer ----------------
+     The real system cursor stays (no lag, nothing to chase). Two quiet extras on a mouse:
+     a faint warm light under the pointer (drawn on the canvas above), and over a work card a small
+     "Watch" / "Open" tag that rides next to the arrow. */
   if (!fine) return;
-  root.classList.add('has-cursor');
-  const dot = document.createElement('div'), ring = document.createElement('div');
-  dot.className = 'cur-dot'; ring.className = 'cur-ring'; ring.innerHTML = '<span></span>';
-  document.body.append(ring, dot);
-  const label = ring.firstChild;
-  let rx = -100, ry = -100, tx = -100, ty = -100, shown = false;
+  const tag = document.createElement('div');
+  tag.className = 'cur-tag'; tag.setAttribute('aria-hidden', 'true');
+  document.body.append(tag);
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
-    tx = e.clientX; ty = e.clientY; mouse.x = tx; mouse.y = ty;
-    dot.style.transform = `translate(${tx}px,${ty}px)`;
-    if (!shown) { shown = true; rx = tx; ry = ty; root.classList.add('cur-on'); }
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    tag.style.transform = `translate(${e.clientX + 16}px,${e.clientY + 18}px)`;
+    showTag(e.target);
   }, { passive: true });
-  document.addEventListener('pointerleave', () => { root.classList.remove('cur-on'); shown = false; mouse.x = mouse.y = -999; });
-  const HOT = 'a,button,[role="button"],[role="tab"],summary,label,select,.case,[data-ex]';
-  document.addEventListener('pointerover', e => {
-    const el = e.target.closest && e.target.closest(HOT + ',input,textarea,[contenteditable="true"]');
-    const typing = el && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,[contenteditable="true"]');
-    root.classList.toggle('cur-text', !!typing);
-    root.classList.toggle('cur-hot', !!el && !typing);
-    const card = el && el.closest('.case');
+  function showTag(t) {
+    const card = t && t.closest && t.closest('.case');
     const txt = card ? (card.dataset.video ? 'Watch' : 'Open') : '';
-    label.textContent = txt; root.classList.toggle('cur-label', !!txt);
-  });
-  addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse') return;
-    root.classList.add('cur-down');
-    const p = document.createElement('i'); p.className = 'cur-ping'; p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
-    document.body.appendChild(p); setTimeout(() => p.remove(), 650);
-  });
-  addEventListener('pointerup', () => root.classList.remove('cur-down'));
-  (function follow() {
-    rx += (tx - rx) * .2; ry += (ty - ry) * .2;
-    ring.style.transform = `translate(${rx}px,${ry}px)`;
-    requestAnimationFrame(follow);
-  })();
+    if (txt) tag.textContent = txt;
+    root.classList.toggle('cur-label', !!txt);
+  }
+  document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; root.classList.remove('cur-label'); });
+  // scrolling moves the page under a still mouse without a new pointerover: drop the tag until it moves again
+  addEventListener('scroll', () => root.classList.remove('cur-label'), { passive: true });
 })();
