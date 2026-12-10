@@ -1,0 +1,22 @@
+body{margin:0;background:#d8d8d8;font:13px/1.35 "Times New Roman",Times,serif;color:#222}
+#page{width:960px;margin:0 auto;background:#fff;border:1px solid #999}
+#top{height:110px;display:flex;align-items:center;gap:18px;padding:0 20px;border-bottom:4px double #888}
+#top .logo{font:bold 34px Georgia,serif;letter-spacing:1px}
+#top .tag{font:italic 14px Georgia,serif;color:#666}
+#menu{background:linear-gradient(#fdfdfd,#cfcfcf);border-bottom:1px solid #999;padding:6px 10px;font:bold 12px Arial,sans-serif}
+#menu a{color:#003399;margin-right:14px;text-decoration:underline}
+#cols{display:flex}
+#side{width:200px;background:#f1f1f1;border-right:1px solid #ccc;padding:12px;font:12px Arial,sans-serif}
+#side h4{margin:0 0 6px;font:bold 12px Arial;background:#777;color:#fff;padding:3px 6px}
+#side a{display:block;color:#003399;margin:3px 0}
+#main{flex:1;padding:14px 18px}
+#main h1{font:bold 22px Georgia,serif;text-align:center;margin:4px 0 10px}
+#main h2{font:bold 15px Arial,sans-serif;color:#003399;margin:14px 0 4px;border-bottom:1px dotted #999}
+#main p{margin:0 0 9px;text-align:justify}
+.blink{color:#cc0000;font-weight:bold;text-align:center;font-family:Arial}
+.ph{width:100%;height:150px;object-fit:cover;border:3px ridge #ccc;margin:6px 0}
+table.t{border-collapse:collapse;width:100%;font:12px Arial}
+table.t td{border:1px solid #bbb;padding:4px 6px}
+#foot{background:#eee;border-top:1px solid #aaa;padding:10px;text-align:center;font:11px Arial;color:#555}
+.counter{display:inline-block;background:#000;color:#0f0;font:bold 12px monospace;padding:1px 6px;margin-top:6px}
+.note{background:#ffd;border:1px solid #cc9;font:12px Arial;padding:6px;text-align:center}

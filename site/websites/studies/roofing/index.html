@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ironpeak Roofing · Design sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181f;--ink-2:#1d232d;--orange:#f26a1b;--muted:#8a94a3;--line:#2b3340;--light:#f4f5f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sample{background:var(--orange);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.sample a{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.logo{font:800 22px Archivo,sans-serif;text-decoration:none;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:26px;font-size:15px;color:#c7cdd6}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn.dark{background:#fff;color:var(--ink)}
+.hero{position:relative;color:#fff;background:var(--ink)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.hero .wrap{position:relative;padding:90px 22px 80px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.tag{display:inline-block;background:rgba(242,106,27,.18);color:#ffb488;border:1px solid rgba(242,106,27,.5);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+h1{font:800 clamp(38px,5.6vw,68px)/1 Archivo,sans-serif;letter-spacing:-1.5px;margin:18px 0}
+.lead{font-size:18px;color:#d7dce3;max-width:560px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.quote{background:#fff;color:var(--ink);border-radius:18px;padding:26px}
+.quote h3{font:700 20px Archivo,sans-serif;margin-bottom:12px}
+.quote label{display:block;font-size:13px;font-weight:600;color:#5d6673;margin:10px 0 5px}
+.quote select,.quote input{width:100%;padding:12px;border:1.5px solid #dfe3e8;border-radius:10px;font:inherit}
+.quote .btn{width:100%;margin-top:16px}
+.trust{background:var(--ink-2);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.trust div div{background:var(--ink-2);padding:24px}
+.trust b{display:block;font:800 30px Archivo,sans-serif;color:var(--orange)}
+.trust span{color:#aab3bf;font-size:14px}
+section.pad{padding:80px 0}
+h2{font:800 clamp(30px,3.8vw,44px)/1.05 Archivo,sans-serif;letter-spacing:-1px;margin-bottom:12px}
+.sub{color:#5d6673;max-width:600px;margin-bottom:34px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.svc{border:1.5px solid #e4e7eb;border-radius:16px;padding:24px}
+.svc .ic{width:44px;height:44px;border-radius:12px;background:#fff1e8;color:var(--orange);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.svc h3{font:700 19px Archivo,sans-serif;margin-bottom:6px}
+.svc p{color:#5d6673;font-size:15px}
+.work{background:var(--light)}
+.wgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.wgrid figure{position:relative;border-radius:18px;overflow:hidden}
+.wgrid img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.wgrid figcaption{position:absolute;left:14px;bottom:14px;background:rgba(20,24,31,.85);color:#fff;padding:9px 13px;border-radius:10px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{padding:26px;border-radius:16px;background:var(--ink);color:#fff}
+.step::before{counter-increment:s;content:"0" counter(s);font:800 34px Archivo,sans-serif;color:var(--orange);display:block;margin-bottom:8px}
+.step p{color:#aab3bf;font-size:15px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{border:1.5px solid #e4e7eb;border-radius:16px;padding:24px}
+.rev .s{color:var(--orange);letter-spacing:2px}
+.rev p{margin:10px 0}
+.rev span{color:#5d6673;font-size:14px}
+.storm{background:var(--orange);color:#fff;padding:46px 0}
+.storm .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.storm h2{margin:0}
+footer{background:var(--ink);color:#8a94a3;padding:36px 0;font-size:14px}
+.callbar{display:none}
+@media (max-width:900px){
+ .links{display:none}
+ .hero .wrap{grid-template-columns:1fr;padding:56px 22px}
+ .trust .wrap{grid-template-columns:1fr 1fr}
+ .services,.steps,.reviews{grid-template-columns:1fr}
+ .wgrid{grid-template-columns:1fr}
+ .nav .btn{display:none}
+ .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);padding:10px;gap:10px}
+ .callbar a{flex:1}
+ body{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="sample">Design sample. Ironpeak Roofing is a fictional company, and its numbers and reviews are made up. Photos: Pexels. <a href="/websites/#studies" target="_top">Back to Simeon's website work</a></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 17 15 6l12 11" stroke="#f26a1b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15v10h16V15" stroke="#fff" stroke-width="2.5" fill="none"/></svg>IRON<span>PEAK</span></a>
+ <nav class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#process">How it works</a><a href="#reviews">Reviews</a></nav>
+ <a class="btn" href="tel:+10000000000">(512) 555-0148</a>
+</div></header>
+
+<section class="hero">
+ <img src="https://images.pexels.com/photos/33404248/pexels-photo-33404248.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Roofer installing shingles">
+ <div class="wrap">
+  <div>
+   <span class="tag">Licensed &amp; insured · Austin area</span>
+   <h1>Roof leaking? We're on site within 24 hours.</h1>
+   <p class="lead">Repairs, full replacements and storm damage for homeowners across Austin, Round Rock and Cedar Park. Family run since 2009, with a 10-year workmanship warranty in writing.</p>
+   <div class="ctas"><a class="btn" href="tel:+10000000000">Call now</a><a class="btn dark" href="#quote">Get my estimate</a></div>
+  </div>
+  <form class="quote" id="quote" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks, we will call you today'">
+   <h3>Get your estimate</h3>
+   <label>What do you need?</label>
+   <select><option>Leak or repair</option><option>Full replacement</option><option>Storm or hail damage</option><option>Inspection</option></select>
+   <label>Zip code</label><input inputmode="numeric" placeholder="78704">
+   <label>Phone</label><input type="tel" placeholder="(512) 555-0100">
+   <button class="btn" type="submit">Request a call back</button>
+  </form>
+ </div>
+</section>
+
+<div class="trust"><div class="wrap">
+ <div><b>4.8★</b><span>from 140 Google reviews</span></div>
+ <div><b>15 yrs</b><span>roofing in Central Texas</span></div>
+ <div><b>2,300+</b><span>roofs repaired or replaced</span></div>
+ <div><b>10 yr</b><span>workmanship warranty</span></div>
+</div></div>
+
+<section class="pad" id="services"><div class="wrap">
+ <h2>What we do</h2>
+ <p class="sub">One crew, start to finish. No subcontractors you've never met.</p>
+ <div class="services">
+  <div class="svc"><div class="ic">01</div><h3>Leak repair</h3><p>Found, fixed and photographed, usually in one visit.</p></div>
+  <div class="svc"><div class="ic">02</div><h3>Roof replacement</h3><p>Shingle, metal and tile, with a clear written quote.</p></div>
+  <div class="svc"><div class="ic">03</div><h3>Storm &amp; hail</h3><p>Damage reports and photos ready for your insurer.</p></div>
+  <div class="svc"><div class="ic">04</div><h3>Inspections</h3><p>For buyers, sellers and anyone due a check.</p></div>
+ </div>
+</div></section>
+
+<section class="pad work" id="work"><div class="wrap">
+ <h2>Recent jobs</h2>
+ <p class="sub">Real roofs, real neighborhoods. Every job is photographed before and after.</p>
+ <div class="wgrid">
+  <figure><img src="https://images.pexels.com/photos/33404248/pexels-photo-33404248.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="New shingle roof"><figcaption>Full replacement · Travis Heights</figcaption></figure>
+  <figure><img src="https://images.pexels.com/photos/7788264/pexels-photo-7788264.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Roofer on a roof"><figcaption>Hail repair · Round Rock</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="pad" id="process"><div class="wrap">
+ <h2>How it works</h2>
+ <p class="sub">Three steps, no pressure, and a price that doesn't change halfway through.</p>
+ <div class="steps">
+  <div class="step"><h3>Inspection</h3><p>We get on the roof, take photos and show you exactly what we found.</p></div>
+  <div class="step"><h3>Written quote</h3><p>One clear price, materials listed, within 24 hours of the visit.</p></div>
+  <div class="step"><h3>The job</h3><p>Most roofs done in a day, yard cleaned with a magnet sweep after.</p></div>
+ </div>
+</div></section>
+
+<section class="pad" id="reviews" style="padding-top:0"><div class="wrap">
+ <h2>Homeowners say</h2>
+ <p class="sub">From our Google reviews.</p>
+ <div class="reviews">
+  <div class="rev"><div class="s">★★★★★</div><p>"Called on a Saturday with water coming through the ceiling. They had a tarp on by the afternoon."</p><span>Sample review · Mike R.</span></div>
+  <div class="rev"><div class="s">★★★★★</div><p>"They showed me photos of every problem before quoting. Price was exactly what we paid."</p><span>Sample review · Dana L.</span></div>
+  <div class="rev"><div class="s">★★★★★</div><p>"Handled the whole hail claim with our insurer. Didn't have to chase anyone."</p><span>Sample review · Carlos P.</span></div>
+ </div>
+</div></section>
+
+<section class="storm"><div class="wrap"><h2>Storm damage tonight?</h2><a class="btn dark" href="tel:+10000000000">Call (512) 555-0148</a></div></section>
+<footer><div class="wrap">Ironpeak Roofing (fictional) · Design sample · Photos from Pexels</div></footer>
+<div class="callbar"><a class="btn" href="tel:+10000000000">Call now</a><a class="btn dark" href="#quote">Estimate</a></div>
+</body>
+</html>

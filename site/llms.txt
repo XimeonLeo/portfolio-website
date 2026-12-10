@@ -1,6 +1,6 @@
 # Simeon Onabowale
 
-> Simeon Onabowale is an AI automation engineer based in Lagos, Nigeria. He builds n8n, Make.com and Zapier workflows, Claude-powered AI agents and chatbots, and GoHighLevel systems for teams in the US, UK and EU. Website: https://simeononabowale.dev/
+> Simeon Onabowale is an AI automation engineer based in Lagos, Nigeria. He builds n8n, Make.com and Zapier workflows, Claude-powered AI agents and chatbots, and GoHighLevel systems for teams in the US, UK and EU, and designs websites for service businesses. Website: https://simeononabowale.dev/
 
 ## Who he is
 
@@ -30,6 +30,15 @@
 - GoHighLevel systems: pipelines, fields, tags, workflows, forms, contracts and email templates, set up and documented.
 - Lead generation engines: research, qualification and personalised first lines at volume.
 - Rescues and audits: automations that fail silently or were left behind by another developer, diagnosed, fixed and documented.
+
+## Website design and redesign
+
+- Page: https://simeononabowale.dev/websites/
+- Premium, mobile-first websites for service businesses: new sites, and redesigns of sites that have stopped bringing in work.
+- Every project starts with a concept of the client's homepage, built from their real content, before they pay for the build.
+- Sites are coded by hand for speed, set up for Google and AI search (clean headings, structured data), and can be connected to the client's own automations (CRM, WhatsApp, email replies).
+- Live client site: Himalexy Auto Consult, car hire and sales in Lagos and Abuja (https://himalexy-auto.pages.dev). Booking requests go straight to WhatsApp.
+- Four design studies with before-and-after comparisons (a dental practice, a roofer, an events company, a hair salon). The businesses are fictional. Real client redesigns are shown only with the owner's permission.
 
 ## Selected work (client names are kept private)
 

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nightfall Events · Design sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a10;--bg2:#15131d;--line:#2a2635;--txt:#f1eef7;--muted:#a49db3;--accent:#c6ff3d;--violet:#8b5cf6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--txt);background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.sample{background:var(--accent);color:#111;font-size:13px;text-align:center;padding:8px 16px}
+.sample a{color:#111;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:rgba(11,10,16,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{font:800 22px Syne,sans-serif;text-decoration:none;letter-spacing:-.5px}
+.logo i{color:var(--accent);font-style:normal}
+.links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#111;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn.line{background:transparent;color:var(--txt);border:1.5px solid var(--line)}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,16,.2) 0%,rgba(11,10,16,.55) 50%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:70px;width:100%}
+.kicker{color:var(--accent);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h1{font:800 clamp(44px,8vw,104px)/.95 Syne,sans-serif;letter-spacing:-2px;margin:14px 0 22px;max-width:980px}
+.lead{font-size:19px;color:#d6d0e2;max-width:600px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;font:700 22px Syne,sans-serif;color:var(--muted)}
+.marquee span{display:inline-block;animation:m 30s linear infinite}
+.marquee b{color:var(--txt);margin:0 22px}
+@keyframes m{to{transform:translateX(-50%)}}
+section.pad{padding:90px 0}
+h2{font:800 clamp(32px,4.4vw,56px)/1 Syne,sans-serif;letter-spacing:-1px;margin-bottom:14px}
+.sub{color:var(--muted);max-width:580px;margin-bottom:38px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.svc div{background:var(--bg2);padding:28px;min-height:200px;transition:.25s}
+.svc div:hover{background:#1c1927}
+.svc small{color:var(--accent);font-weight:600}
+.svc h3{font:700 23px Syne,sans-serif;margin:10px 0 8px}
+.svc p{color:var(--muted);font-size:15px}
+.work{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.work a{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;display:block}
+.work a:nth-child(1){grid-column:span 4}
+.work a:nth-child(2){grid-column:span 2}
+.work a:nth-child(3),.work a:nth-child(4),.work a:nth-child(5){grid-column:span 2}
+.work img{width:100%;height:340px;object-fit:cover;transition:.5s}
+.work a:hover img{transform:scale(1.04)}
+.work .cap{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.work .cap b{display:block;font:700 20px Syne,sans-serif}
+.work .cap span{color:#cfc8dc;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stats div{border:1px solid var(--line);border-radius:20px;padding:26px}
+.stats b{display:block;font:800 44px Syne,sans-serif;color:var(--accent)}
+.stats span{color:var(--muted)}
+.brief{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:44px;display:grid;grid-template-columns:.9fr 1.1fr;gap:44px}
+.brief label{display:block;font-size:13px;color:var(--muted);margin:14px 0 8px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;color:var(--txt);border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.brief input{width:100%;background:var(--bg);border:1.5px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.brief .btn{margin-top:22px;width:100%}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:36px 0;font-size:14px}
+@media (max-width:900px){
+ .links{display:none}
+ .svc,.stats{grid-template-columns:1fr 1fr}
+ .work{grid-template-columns:1fr}
+ .work a{grid-column:auto!important}
+ .work img{height:260px}
+ .brief{grid-template-columns:1fr;padding:24px}
+}
+@media (max-width:520px){.svc,.stats,.row{grid-template-columns:1fr}.nav .btn{padding:10px 16px}}
+</style>
+</head>
+<body>
+<div class="sample">Design sample. Nightfall Events is a fictional company, and its events and numbers are made up. Photos: Unsplash. <a href="/websites/#studies" target="_top">Back to Simeon's website work</a></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#">nightfall<i>.</i></a>
+ <nav class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#brief">Plan an event</a></nav>
+ <a class="btn" href="#brief">Plan your event</a>
+</div></header>
+
+<section class="hero">
+ <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1800&q=70" alt="Crowd at a concert with stage lights">
+ <div class="wrap">
+  <div class="kicker">Concerts · Corporate · Weddings</div>
+  <h1>Nights people talk about for years.</h1>
+  <p class="lead">Production, artist booking and crew for events from 200 to 20,000 guests. One team from the first call to the last light down.</p>
+  <div class="ctas"><a class="btn" href="#brief">Send us your brief</a><a class="btn line" href="#work">See our work</a></div>
+ </div>
+</section>
+
+<div class="marquee"><span><b>Summer Lights Festival</b>·<b>Harbour Tech Summit</b>·<b>The Amara Wedding</b>·<b>City Run Afterparty</b>·<b>Launch Night 24</b>·<b>Summer Lights Festival</b>·<b>Harbour Tech Summit</b>·<b>The Amara Wedding</b>·<b>City Run Afterparty</b>·<b>Launch Night 24</b>·</span></div>
+
+<section class="pad" id="services"><div class="wrap">
+ <h2>Everything on the night,<br>handled.</h2>
+ <p class="sub">Pick one service or hand us the whole thing.</p>
+ <div class="svc">
+  <div><small>01</small><h3>Production</h3><p>Stage, sound, lighting and LED, designed and run by our own crew.</p></div>
+  <div><small>02</small><h3>Management</h3><p>Planning, vendors, timings and run sheets, so you can enjoy it.</p></div>
+  <div><small>03</small><h3>Artists</h3><p>Headliners, DJs and hosts booked, briefed and looked after.</p></div>
+  <div><small>04</small><h3>Crew</h3><p>Trained ushers, security and staff, from 10 to 300 people.</p></div>
+ </div>
+</div></section>
+
+<section class="pad" id="work" style="padding-top:0"><div class="wrap">
+ <h2>Selected work</h2>
+ <p class="sub">Each project has its own page with photos, the brief and what we delivered.</p>
+ <div class="work">
+  <a href="#work"><img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1200&q=60" alt="Festival crowd at night"><div class="cap"><b>Summer Lights Festival</b><span>12,000 guests · full production</span></div></a>
+  <a href="#work"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=60" alt="Conference audience"><div class="cap"><b>Harbour Tech Summit</b><span>Corporate · 1,800 guests</span></div></a>
+  <a href="#work"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=60" alt="Wedding celebration"><div class="cap"><b>The Amara Wedding</b><span>Wedding · 450 guests</span></div></a>
+  <a href="#work"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=60" alt="Party with confetti"><div class="cap"><b>City Run Afterparty</b><span>Brand event · 3,000 guests</span></div></a>
+  <a href="#work"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=60" alt="Elegant event venue"><div class="cap"><b>Launch Night 24</b><span>Product launch · 600 guests</span></div></a>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap stats">
+ <div><b>340+</b><span>events delivered</span></div>
+ <div><b>11</b><span>years in the business</span></div>
+ <div><b>60</b><span>artists booked last year</span></div>
+ <div><b>300</b><span>crew on call</span></div>
+</div></section>
+
+<section class="pad" id="brief" style="padding-top:0"><div class="wrap brief">
+ <div>
+  <h2>Tell us about your night.</h2>
+  <p class="sub" style="margin-bottom:0">Five quick questions. Your brief arrives on our WhatsApp already filled in, and we reply the same day.</p>
+ </div>
+ <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Brief ready to send on WhatsApp'">
+  <label>Type of event</label>
+  <div class="chips" data-g="t"><button type="button" class="chip on">Concert</button><button type="button" class="chip">Corporate</button><button type="button" class="chip">Wedding</button><button type="button" class="chip">Brand launch</button><button type="button" class="chip">Other</button></div>
+  <label>What do you need?</label>
+  <div class="chips" data-g="s" data-multi><button type="button" class="chip on">Production</button><button type="button" class="chip">Management</button><button type="button" class="chip">Artists</button><button type="button" class="chip">Crew</button></div>
+  <div class="row"><div><label>Date</label><input type="date"></div><div><label>Guests</label><input inputmode="numeric" placeholder="500"></div></div>
+  <button class="btn" type="submit">Send brief on WhatsApp</button>
+ </form>
+</div></section>
+
+<footer><div class="wrap">Nightfall Events (fictional) · Design sample · Photos from Unsplash</div></footer>
+<script>
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(g.hasAttribute('data-multi')){c.classList.toggle('on')}else{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')}}));
+</script>
+</body>
+</html>

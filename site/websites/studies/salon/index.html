@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison Ivy Hair Studio · Design sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#f6ece6;--rose:#b5675a;--ink:#2a1f1c;--muted:#7d6b66;--sand:#efe2d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.65 Jost,system-ui,sans-serif;color:var(--ink);background:#fffaf7}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.sample{background:var(--ink);color:#e9d9d2;font-size:13px;text-align:center;padding:8px 16px}
+.sample a{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,247,.94);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{font:600 26px "Cormorant Garamond",serif;text-decoration:none;letter-spacing:.5px}
+.logo i{color:var(--rose)}
+.links{display:flex;gap:30px;font-size:15px;color:var(--muted);letter-spacing:.5px}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-decoration:none;padding:13px 26px;border-radius:2px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;border:0;cursor:pointer;font-family:inherit}
+.btn.rose{background:var(--rose)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:82vh}
+.hero .txt{background:var(--blush);display:flex;flex-direction:column;justify-content:center;padding:60px max(22px,calc((100vw - 1160px)/2 + 22px))}
+.hero .txt>*{max-width:500px}
+.eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}
+h1{font:500 clamp(44px,6vw,78px)/1 "Cormorant Garamond",serif;margin:18px 0}
+h1 em{color:var(--rose)}
+.lead{color:var(--muted);font-size:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero img{width:100%;height:100%;object-fit:cover}
+.mini{display:flex;gap:26px;margin-top:36px;font-size:14px;color:var(--muted)}
+.mini b{display:block;font:600 28px "Cormorant Garamond",serif;color:var(--ink)}
+section.pad{padding:90px 0}
+h2{font:500 clamp(34px,4.4vw,52px)/1.05 "Cormorant Garamond",serif;margin-bottom:12px}
+.center{text-align:center}
+.sub{color:var(--muted);max-width:540px;margin:0 auto 40px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;max-width:900px;margin:0 auto}
+.item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid var(--sand)}
+.item h3{font:600 22px "Cormorant Garamond",serif}
+.item p{color:var(--muted);font-size:14px}
+.item span{font-size:15px;white-space:nowrap}
+.gallery{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:12px}
+.gallery img{width:100%;height:420px;object-fit:cover}
+.gallery img:nth-child(2){margin-top:60px;height:360px}
+.team{background:var(--blush)}
+.quote{max-width:760px;margin:0 auto;text-align:center}
+.quote p{font:italic 500 clamp(24px,3vw,34px)/1.3 "Cormorant Garamond",serif;margin:20px 0}
+.quote span{color:var(--muted);font-size:14px;letter-spacing:1px}
+.stars{color:var(--rose);letter-spacing:4px}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.slot{border:1px solid var(--sand);background:#fff;padding:12px;text-align:center;cursor:pointer;font:inherit;font-size:15px}
+.slot.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot small{display:block;color:var(--muted);font-size:12px}
+.slot.on small{color:#cbb9b2}
+.info li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--sand);font-size:15px}
+footer{background:var(--ink);color:#bfaea8;padding:36px 0;font-size:14px}
+.callbar{display:none}
+@media (max-width:880px){
+ .links{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero img{height:380px}
+ .menu,.book{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery img{height:240px!important;margin:0!important}
+ .gallery img:nth-child(3){grid-column:span 2}
+ .nav .btn{display:none}
+ .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;padding:10px;gap:10px;border-top:1px solid var(--sand)}
+ .callbar a{flex:1}
+ body{padding-bottom:70px}
+}
+</style>
+</head>
+<body>
+<div class="sample">Design sample. Maison Ivy is a fictional salon, and its prices and reviews are made up. Photos: Pexels. <a href="/websites/#studies" target="_top">Back to Simeon's website work</a></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#">Maison <i>Ivy</i></a>
+ <nav class="links"><a href="#menu">Menu</a><a href="#work">Our work</a><a href="#book">Book</a></nav>
+ <a class="btn" href="#book">Book now</a>
+</div></header>
+
+<section class="hero">
+ <div class="txt">
+  <div class="eyebrow">Hair studio · Notting Vale</div>
+  <h1>Colour that <em>grows out</em> beautifully.</h1>
+  <p class="lead">Lived-in blondes, glossy brunettes and cuts made for how you actually wear your hair. Every visit starts with a proper consultation.</p>
+  <div class="ctas"><a class="btn rose" href="#book">Book an appointment</a><a class="btn line" href="#menu">See prices</a></div>
+  <div class="mini"><div><b>4.9★</b>186 reviews</div><div><b>8</b>stylists</div><div><b>Late</b>till 8pm Thu</div></div>
+ </div>
+ <img src="https://images.pexels.com/photos/3992860/pexels-photo-3992860.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Hairstylist smiling in front of a salon mirror">
+</section>
+
+<section class="pad" id="menu"><div class="wrap">
+ <h2 class="center">The menu</h2>
+ <p class="sub center">Prices are a guide and depend on length and thickness. Your stylist confirms the price before starting.</p>
+ <div class="menu">
+  <div class="item"><div><h3>Cut &amp; finish</h3><p>Consultation, wash, cut and blow-dry</p></div><span>from £58</span></div>
+  <div class="item"><div><h3>Balayage</h3><p>Hand-painted, with toner and gloss</p></div><span>from £165</span></div>
+  <div class="item"><div><h3>Full head colour</h3><p>One shade, root to tip</p></div><span>from £85</span></div>
+  <div class="item"><div><h3>Gloss &amp; tone</h3><p>Refresh between colour visits</p></div><span>from £45</span></div>
+  <div class="item"><div><h3>Blow-dry</h3><p>Smooth, bouncy or undone</p></div><span>from £35</span></div>
+  <div class="item"><div><h3>Bridal hair</h3><p>Trial plus the morning itself</p></div><span>from £220</span></div>
+ </div>
+</div></section>
+
+<section class="pad" id="work" style="padding-top:0"><div class="wrap">
+ <h2 class="center">Fresh from the chair</h2>
+ <p class="sub center">Straight from our Instagram, updated every week.</p>
+ <div class="gallery">
+  <img src="https://images.pexels.com/photos/3065170/pexels-photo-3065170.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Finished hairstyle">
+  <img src="https://images.pexels.com/photos/3992863/pexels-photo-3992863.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Client getting a haircut">
+  <img src="https://images.pexels.com/photos/3992860/pexels-photo-3992860.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Stylist at work">
+ </div>
+</div></section>
+
+<section class="pad team"><div class="wrap quote">
+ <div class="stars">★★★★★</div>
+ <p>"First salon that listened when I said low maintenance. Four months on and my colour still looks intentional."</p>
+ <span>SAMPLE REVIEW · HANNAH W.</span>
+</div></section>
+
+<section class="pad" id="book"><div class="wrap book">
+ <div>
+  <h2>Book your visit</h2>
+  <p style="color:var(--muted)">Pick a time that suits you. New clients get a free 15-minute colour consultation first.</p>
+  <div class="slots" id="slots">
+   <button class="slot">Thu<small>10:30</small></button><button class="slot on">Thu<small>18:00</small></button><button class="slot">Fri<small>12:15</small></button>
+   <button class="slot">Sat<small>09:00</small></button><button class="slot">Sat<small>14:30</small></button><button class="slot">Tue<small>11:00</small></button>
+  </div>
+  <a class="btn rose" href="#book">Continue</a>
+ </div>
+ <ul class="info">
+  <li><b>Address</b><span>4 Linden Row, Notting Vale</span></li>
+  <li><b>Tue to Wed</b><span>9:00 to 18:00</span></li>
+  <li><b>Thursday</b><span>9:00 to 20:00</span></li>
+  <li><b>Fri to Sat</b><span>9:00 to 17:00</span></li>
+  <li><b>Sun to Mon</b><span>Closed</span></li>
+ </ul>
+</div></section>
+
+<footer><div class="wrap">Maison Ivy Hair Studio (fictional) · Design sample · Photos from Pexels</div></footer>
+<div class="callbar"><a class="btn line" href="#menu">Prices</a><a class="btn rose" href="#book">Book now</a></div>
+<script>
+document.querySelectorAll('#slots .slot').forEach(s=>s.onclick=()=>{document.querySelectorAll('#slots .slot').forEach(x=>x.classList.remove('on'));s.classList.add('on')});
+</script>
+</body>
+</html>

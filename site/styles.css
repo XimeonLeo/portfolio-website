@@ -733,3 +733,34 @@ button.try-visual{border:0;background:none;font:inherit;cursor:pointer}
 #work .case.fold-off{display:none!important}
 .fold-wrap{display:flex;justify-content:center;margin:28px 0 8px}
 .fold-btn{cursor:pointer}
+
+/* ---------- Websites: the second skill (full page at /websites/) ---------- */
+.nav-links a.nav-web::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 1px 6px;border-radius:50%;background:var(--signal);vertical-align:middle;box-shadow:0 0 0 3px color-mix(in srgb,var(--signal) 22%,transparent)}
+.hero .skill-switch{display:inline-flex;gap:2px;padding:4px;margin:0 8px 18px 0;vertical-align:top;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .skill-switch a,.hero .skill-switch span{padding:7px 16px;border-radius:999px;font:500 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.66);transition:color .2s,background .2s}
+.hero .skill-switch .on{background:#fff;color:#050D0A}
+.hero .skill-switch a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.webtease{background:#0B0E14;color:#F3EFE6;overflow:hidden;isolation:isolate}
+.webtease::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 60% at 80% 50%,rgba(255,79,26,.16),transparent 70%)}
+.wt-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.webtease .eyebrow{color:rgba(243,239,230,.55)}
+.webtease h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.015em}
+.wt-copy > p{margin:20px 0 22px;color:rgba(243,239,230,.72);max-width:52ch}
+.wt-list{list-style:none;padding:0;margin:0 0 30px}
+.wt-list li{position:relative;padding:10px 0 10px 28px;border-top:1px solid rgba(255,255,255,.09);font-size:15px;color:rgba(243,239,230,.88)}
+.wt-list li::before{content:"→";position:absolute;left:2px;color:var(--signal)}
+.webtease .btn{background:#F3EFE6;border-color:#F3EFE6;color:#0B0E14}
+.webtease .btn:hover{background:var(--signal);border-color:var(--signal);color:#fff}
+.wt-vis{position:relative;display:block;aspect-ratio:5/4}
+.wt-vis img{position:absolute;height:auto;border-radius:12px;box-shadow:0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.wt-vis .w1{left:0;top:4%;width:70%;transform:rotate(-6deg)}
+.wt-vis .w2{right:5%;top:28%;width:74%;z-index:1;transform:rotate(3deg)}
+.wt-vis .w3{right:0;bottom:0;width:22%;z-index:2;border-radius:20px;border:5px solid #0A0A0B;transform:rotate(7deg)}
+.wt-vis:hover .w1{transform:rotate(-9deg) translate(-14px,-4px)}
+.wt-vis:hover .w2{transform:rotate(1deg) translateY(-12px)}
+.wt-vis:hover .w3{transform:rotate(10deg) translate(10px,-16px)}
+.wt-tag{position:absolute;left:3%;bottom:4%;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(11,14,20,.82);color:#F3EFE6;font:600 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.wt-tag i{width:7px;height:7px;border-radius:50%;background:#3DDC97}
+@media (max-width:860px){ .wt-grid{grid-template-columns:1fr;gap:40px} }
+/* with "Websites" added there are 6 links + More: tighten them where the bar is narrowest */
+@media (min-width:1000px) and (max-width:1180px){ html.nav-2026 .nav-links{gap:0} html.nav-2026 .nav-links a,html.nav-2026 .nm-btn{padding:8px 7px;font-size:13px} }
