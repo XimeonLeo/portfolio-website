@@ -6,5 +6,7 @@ export async function onRequest({ request, env, next }) {
     url.hostname = want; url.port = '';
     return Response.redirect(url.toString(), 301);
   }
+  // Short link: /plate opens Plate Check on its own subdomain.
+  if (/^\/plate\/?$/i.test(url.pathname)) return Response.redirect('https://plate.simeononabowale.dev/' + url.search, 302);
   return next();
 }

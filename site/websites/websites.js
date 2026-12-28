@@ -273,3 +273,18 @@ $$('.flow [data-app]').forEach(s => s.insertAdjacentHTML('afterbegin', icon(s.da
   });
 })();
 })();
+
+/* client review video: English subtitles on by default, Dutch or off with the buttons under it */
+(() => {
+  const v = document.getElementById('wstVideo'); if (!v) return;
+  const pills = [...document.querySelectorAll('.wst-subs [data-sub]')];
+  let lang = 'en';
+  const apply = () => {
+    [...v.textTracks].forEach(t => { t.mode = t.language === lang ? 'showing' : 'disabled'; });
+    pills.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.sub === lang)));
+  };
+  pills.forEach(p => p.addEventListener('click', () => { lang = p.dataset.sub; apply(); }));
+  v.textTracks.addEventListener && v.textTracks.addEventListener('addtrack', apply);
+  v.addEventListener('loadedmetadata', apply);
+  apply();
+})();

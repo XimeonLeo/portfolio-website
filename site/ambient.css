@@ -13,18 +13,19 @@ section.story,section.build{background:transparent}
 
 /* ---------- night: the same site after dark ---------- */
 html[data-theme="night"]{
-  --paper:#0B0E14; --paper-2:#111620; --card:#151B26; --ink:#ECE8DD; --ink-2:#C5C1B6; --mute:#8F8C84;
-  --line:#232B38; --line-2:#323C4C; --signal-ink:#FF8A5C; --ok:#3DDC97; --ok-soft:#12352A; --warn:#E3A54A;
+  --signal:#FFB020;--signal-ink:#FFC657;--on-signal:#062B2E;--glow:255,176,32;
+  --paper:#041D1F; --paper-2:#082020; --card:#0C2A2B; --ink:#FDFEFE; --ink-2:#C9DBDC; --mute:#99B5B6;
+  --line:#173E3F; --line-2:#235354; --signal-ink:#FFC657; --ok:#3DDC97; --ok-soft:#12352A; --warn:#E3A54A;
   color-scheme:dark;
 }
 html[data-theme="night"] body{color:var(--ink)}
-html[data-theme="night"] .grid-bg{background-image:linear-gradient(rgba(236,232,221,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(236,232,221,.05) 1px,transparent 1px)}
+html[data-theme="night"] .grid-bg{background-image:linear-gradient(rgba(235,245,243,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(235,245,243,.05) 1px,transparent 1px)}
 html[data-theme="night"] .nav.scrolled .nav-bar{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
-html[data-theme="night"] .btn{color:#0B0E14}
+html[data-theme="night"] .btn{color:#041D1F}
 html[data-theme="night"] .btn.ghost{color:var(--ink)}
-html[data-theme="night"] .btn.ghost:hover{color:#0B0E14}
-html[data-theme="night"] .btn:hover{color:#fff}
-html[data-theme="night"] .mini-doc,html[data-theme="night"] .mini-chat span:not(.me){background:#1B2230;border-color:var(--line-2)}
+html[data-theme="night"] .btn.ghost:hover{color:#041D1F}
+html[data-theme="night"] .btn:hover{color:var(--on-signal)}
+html[data-theme="night"] .mini-doc,html[data-theme="night"] .mini-chat span:not(.me){background:#0F3233;border-color:var(--line-2)}
 html[data-theme="night"] .auto-on .task{background:#10241C;border-color:#1F4A38}
 html[data-theme="night"] .case,html[data-theme="night"] .rev,html[data-theme="night"] .svc,html[data-theme="night"] .bl-box{box-shadow:none}
 html[data-theme="night"] img{filter:none}
@@ -34,17 +35,17 @@ html[data-theme="night"] img{filter:none}
 html[data-theme="night"] .rev.feature,
 html[data-theme="night"] .trust-card.dark,
 html[data-theme="night"] .sol-grid.ind .sol,
-html[data-theme="night"] .cc.dk:not(.cc-note) .cc-in{background:#1D2533;border-color:#36425A;color:var(--ink)}
+html[data-theme="night"] .cc.dk:not(.cc-note) .cc-in{background:#113637;border-color:#255556;color:var(--ink)}
 html[data-theme="night"] .sol-grid.ind .sol h2 em{color:var(--ink)}
-html[data-theme="night"] .sol-grid.ind .sol-go{color:var(--ink);border-color:#4A5670}
-html[data-theme="night"] .trust-card.dark .btn{background:#ECE8DD;color:#0B0E14;border-color:#ECE8DD}
-html[data-theme="night"] .trust-card.dark .btn:hover{background:var(--signal);border-color:var(--signal);color:#fff}
-html[data-theme="night"] .trust-card.dark .tag{border-color:#3E4A62}
+html[data-theme="night"] .sol-grid.ind .sol-go{color:var(--ink);border-color:#3B6F70}
+html[data-theme="night"] .trust-card.dark .btn{background:#FDFEFE;color:#041D1F;border-color:#FDFEFE}
+html[data-theme="night"] .trust-card.dark .btn:hover{background:var(--signal);border-color:var(--signal);color:var(--on-signal)}
+html[data-theme="night"] .trust-card.dark .tag{border-color:#2D5E5F}
 /* light chips that stay light at night need dark text */
-html[data-theme="night"] .leak-side button.on small,html[data-theme="night"] .leak-side button.on .ix{color:#5F5B52}
-html[data-theme="night"] .gchip{color:#15140F}
+html[data-theme="night"] .leak-side button.on small,html[data-theme="night"] .leak-side button.on .ix{color:#3F6466}
+html[data-theme="night"] .gchip{color:#062B2E}
 html[data-theme="night"] .try-tag{background:var(--card);border-color:var(--line-2);color:var(--ink)}
-html[data-theme="night"] .mini-rows div{background:#1B2230;border-color:var(--line-2)}
+html[data-theme="night"] .mini-rows div{background:#0F3233;border-color:var(--line-2)}
 /* the editor screenshots and product windows stay as the real tools look */
 
 /* switching themes: the new one grows out of the switch as a circle (ambient.js, View Transitions) */
@@ -67,12 +68,12 @@ html[data-theme="night"] .theme-btn .t-sun{transform:translateY(-26px) rotate(90
 .theme-btn .t-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#F4EBCF;opacity:0;transition:opacity .5s .2s}
 .theme-btn .t-star:nth-of-type(1){left:9px;top:10px}.theme-btn .t-star:nth-of-type(2){right:9px;bottom:11px;width:2px;height:2px}
 html[data-theme="night"] .theme-btn .t-star{opacity:.85}
-html[data-theme="night"] .theme-btn{background:#151B26}
+html[data-theme="night"] .theme-btn{background:#0C2A2B}
 @media (max-width:1180px){ .theme-btn{order:1;margin-left:auto} .nav .menu-btn{order:1;margin-left:0} .nav .btn.nav-cta{order:2} }
 @media (max-width:860px){ .nav-bar{gap:10px} }
 
 /* ---------- pointer: the normal system cursor, plus a small tag beside it over work cards ---------- */
-.cur-tag{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;padding:5px 9px;border-radius:999px;background:var(--signal);color:#fff;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;scale:.85;transition:opacity .2s,scale .2s}
+.cur-tag{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;padding:5px 9px;border-radius:999px;background:var(--signal);color:var(--on-signal);font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;opacity:0;scale:.85;transition:opacity .2s,scale .2s}
 html.cur-label .cur-tag{opacity:1;scale:1}
 
 @media (prefers-reduced-motion:reduce){ .cur-tag,.theme-btn svg{transition:none} }

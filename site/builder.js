@@ -61,7 +61,7 @@ const EXAMPLES = [
   'When an email with a receipt arrives in Gmail, read it with AI and log it in Airtable',
   'When a patient books on Calendly, add them to HubSpot and send a WhatsApp reminder the day before',
   'When a deal is marked Won in monday.com, create a Google Drive folder and post in Slack',
-  'When a Facebook lead comes in, reply on WhatsApp in seconds and add them to GoHighLevel',
+  'When a Facebook lead comes in, reply on WhatsApp in seconds and add them to HubSpot',
   'When a Stripe payment succeeds, send a receipt by email and add the client to Notion',
   'In Make: when a Typeform is submitted, add the person to HubSpot and post in Slack',
   'Build a Zap in Zapier: when a new Calendly booking comes in, add a row in Google Sheets and text them by SMS',

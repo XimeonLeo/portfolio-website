@@ -12,8 +12,8 @@
     svg.innerHTML = `<defs>
       <filter id="gsGlow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="5" result="b1"/><feGaussianBlur stdDeviation="14" in="SourceGraphic" result="b2"/><feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <filter id="gsHot" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="a"/><feGaussianBlur stdDeviation="10" in="SourceGraphic" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <linearGradient id="gsFillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6EA"/><stop offset="1" stop-color="#CFC6B4"/></linearGradient>
-      <linearGradient id="gsFillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB27A"/><stop offset=".55" stop-color="#FF5A1F"/><stop offset="1" stop-color="#C2340A"/></linearGradient>
+      <linearGradient id="gsFillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DBDC"/></linearGradient>
+      <linearGradient id="gsFillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD68A"/><stop offset=".55" stop-color="#FFB020"/><stop offset="1" stop-color="#E08E00"/></linearGradient>
       <linearGradient id="gsSweep" gradientUnits="userSpaceOnUse" x1="-400" y1="0" x2="-100" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     </defs>`;
     host.textContent = ''; host.appendChild(svg);

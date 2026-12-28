@@ -2,7 +2,7 @@
 .try-visual{min-height:0;display:flex;flex-direction:column;align-items:center;gap:16px;padding:6px 0}
 
 /* ---------- device ---------- */
-.iphone{position:relative;width:300px;height:620px;border-radius:52px;padding:11px;background:linear-gradient(145deg,#2c2c2e,#0c0c0d 40%,#1d1d1f);box-shadow:inset 0 0 0 1.5px #4a4a4d,inset 0 0 0 4px #111,0 40px 70px -30px rgba(21,20,15,.55),0 18px 30px -18px rgba(21,20,15,.35);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.iphone{position:relative;width:300px;height:620px;border-radius:52px;padding:11px;background:linear-gradient(145deg,#2c2c2e,#0c0c0d 40%,#1d1d1f);box-shadow:inset 0 0 0 1.5px #4a4a4d,inset 0 0 0 4px #111,0 40px 70px -30px rgba(6,43,46,.55),0 18px 30px -18px rgba(6,43,46,.35);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .try-visual:hover .iphone{transform:translateY(-6px) rotate(-.6deg)}
 .ip-btn{position:absolute;width:4px;border-radius:2px;background:#2a2a2c;box-shadow:inset 0 0 0 1px #3d3d40}
 .ip-btn.b1{left:-3px;top:108px;height:28px}.ip-btn.b2{left:-3px;top:160px;height:54px}.ip-btn.b3{left:-3px;top:226px;height:54px}.ip-btn.b4{right:-3px;top:180px;height:86px}
@@ -143,21 +143,21 @@
 /* ---------- Website widget ---------- */
 [data-p="web"] .ip-screen{background:#f4f4f2}
 [data-p="web"] .cm-site{flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px;background:#fff;border-bottom:1px solid #eee}
-.site-logo{font:700 12px/1 var(--mono);background:#15140F;color:#fff;border-radius:6px;padding:5px 6px}
-.site-bars{display:grid;gap:3px}.site-bars i{display:block;width:18px;height:2px;background:#15140F;border-radius:2px}
-[data-p="web"] .cm-head{margin:10px 10px 0;border-radius:16px 16px 0 0;background:#15140F;border:0;padding:12px 12px 12px 12px;color:#fff}
+.site-logo{font:700 12px/1 var(--mono);background:#062B2E;color:#fff;border-radius:6px;padding:5px 6px}
+.site-bars{display:grid;gap:3px}.site-bars i{display:block;width:18px;height:2px;background:#062B2E;border-radius:2px}
+[data-p="web"] .cm-head{margin:10px 10px 0;border-radius:16px 16px 0 0;background:#062B2E;border:0;padding:12px 12px 12px 12px;color:#fff}
 [data-p="web"] .cm-head .hn b{color:#fff}
 [data-p="web"] .cm-head .hn small{color:#4ade80}
 [data-p="web"] .cm-head .x{font-size:22px;line-height:1;opacity:.7}
 [data-p="web"] .cm-body{margin:0 10px;background:#fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
 [data-p="web"] .bub{border-radius:14px;padding:8px 11px}
 [data-p="web"] .in .bub{background:#f2f1ee;border-bottom-left-radius:4px}
-[data-p="web"] .out .bub{background:#FF4F1A;color:#fff;border-bottom-right-radius:4px}
-.web-q span{border:1px solid #e3e1db;border-radius:16px;padding:6px 11px;font-size:12.5px;font-weight:600;color:#15140F;background:#fff}
-.web-q span.press{background:#15140F;color:#fff;border-color:#15140F}
+[data-p="web"] .out .bub{background:var(--signal);color:var(--on-signal);border-bottom-right-radius:4px}
+.web-q span{border:1px solid #e3e1db;border-radius:16px;padding:6px 11px;font-size:12.5px;font-weight:600;color:#062B2E;background:#fff}
+.web-q span.press{background:#062B2E;color:#fff;border-color:#062B2E}
 [data-p="web"] .cm-in{margin:0 10px;background:#fff;border-top:1px solid #eee;border-radius:0 0 16px 16px;padding:8px 10px;box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
 [data-p="web"] .cm-field{padding:0 2px}
-[data-p="web"] .cm-send{width:32px;height:32px;border-radius:50%;background:#FF4F1A;color:#fff}
+[data-p="web"] .cm-send{width:32px;height:32px;border-radius:50%;background:var(--signal);color:var(--on-signal)}
 [data-p="web"] .cm-powered{flex:none;text-align:center;font-size:10.5px;color:#8a8a8e;padding:6px 0 22px}
 .web-ic{font-size:15px;line-height:1}
 
@@ -165,7 +165,7 @@
 .cm-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:560px}
 .cm-tabs button{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);font:600 13px/1 var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
 .cm-tabs button:hover{border-color:var(--ink)}
-.cm-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 8px 18px -10px rgba(21,20,15,.6)}
+.cm-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 8px 18px -10px rgba(6,43,46,.6)}
 .cm-tabs button.on .lg path{fill:#fff}
 .cm-live{border:0;background:none;padding:2px;font:400 13px/1.4 var(--sans);color:var(--mute);cursor:pointer}
 .cm-live b{color:var(--signal-ink);font-weight:600}
@@ -173,7 +173,7 @@
 
 /* let the floating tags reach past the card edge; keep the glow inside the corner */
 .try-card{overflow:visible}
-.try-card::after{right:0;top:0;width:300px;height:300px;border-radius:0 28px 0 0;background:radial-gradient(circle at 100% 0,rgba(255,79,26,.13),transparent 70%)}
+.try-card::after{right:0;top:0;width:300px;height:300px;border-radius:0 28px 0 0;background:radial-gradient(circle at 100% 0,rgba(var(--glow),.13),transparent 70%)}
 /* tabs: logo only, name on the active one */
 .cm-tabs button span:not(.web-ic){display:none}
 .cm-tabs button{padding:9px}

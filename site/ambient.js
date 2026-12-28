@@ -20,7 +20,7 @@
   }
   function apply(t) {
     root.dataset.theme = t;
-    if (meta) meta.content = t === 'night' ? '#0B0E14' : '#F3EFE6';
+    if (meta) meta.content = t === 'night' ? '#041D1F' : '#F3F8F6';
     paintBtn(); sky.flip(t);
   }
   /* the new theme opens as a circle from the switch (View Transitions); without that, it simply swaps.
@@ -39,7 +39,7 @@
     const r = btn.getBoundingClientRect();
     setTheme(isNight() ? 'day' : 'night', true, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   });
-  if (meta && isNight()) meta.content = '#0B0E14';
+  if (meta && isNight()) meta.content = '#041D1F';
   paintBtn();
 
   /* ---------------- the canvas ---------------- */
@@ -235,24 +235,24 @@
         for (let i = 0; i < n; i++) sky.birds.push({ x: dir > 0 ? -30 - i * rnd(18, 30) : W + 30 + i * rnd(18, 30), y: y + rnd(-18, 18) + (i % 2) * 10, v: v * rnd(.92, 1.08) * dir, s: s * rnd(.75, 1), f: rnd(7, 10), p: Math.random() * 6, dy: rnd(-3, 3) });
         sky.nextBirds = rnd(9, 18);
       }
-      cx.strokeStyle = `rgba(40,36,28,${.38 * sky.fade})`; cx.lineWidth = 1.4; cx.lineCap = 'round';
+      cx.strokeStyle = `rgba(6,43,46,${.38 * sky.fade})`; cx.lineWidth = 1.4; cx.lineCap = 'round';
       sky.birds = sky.birds.filter(b => { b.x += b.v * dt; b.y += Math.sin(t * .8 + b.p) * .15 + b.dy * dt; drawBird(b, t); return b.x > -80 && b.x < W + 80; });
     } else {
       cx.restore();
       // stars
       for (const s of sky.stars) {
         const tw = .35 * (reduce ? s.a : s.a * (.7 + .3 * Math.sin(t * s.s * .5 + s.p)));
-        cx.fillStyle = `rgba(236,232,221,${tw * sky.fade})`; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.29); cx.fill();
-        if (s.r > 1.3) { cx.strokeStyle = `rgba(236,232,221,${tw * sky.fade * .35})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(s.x - 4, s.y); cx.lineTo(s.x + 4, s.y); cx.moveTo(s.x, s.y - 4); cx.lineTo(s.x, s.y + 4); cx.stroke(); }
+        cx.fillStyle = `rgba(235,245,243,${tw * sky.fade})`; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.29); cx.fill();
+        if (s.r > 1.3) { cx.strokeStyle = `rgba(235,245,243,${tw * sky.fade * .35})`; cx.lineWidth = .6; cx.beginPath(); cx.moveTo(s.x - 4, s.y); cx.lineTo(s.x + 4, s.y); cx.moveTo(s.x, s.y - 4); cx.lineTo(s.x, s.y + 4); cx.stroke(); }
       }
       // moon: a crescent first, then its glow slipped in behind (so the dark side stays sky)
       cx.save(); cx.translate(sx, syy); cx.scale(spot.k, spot.k); cx.translate(-sx, -syy);
       cx.save();
       cx.beginPath(); cx.arc(sx, syy, 26, 0, 6.29); cx.clip();
       const m = cx.createRadialGradient(sx - 10, syy - 10, 2, sx, syy, 32);
-      m.addColorStop(0, `rgba(250,246,232,${.95 * a})`); m.addColorStop(1, `rgba(214,210,196,${.9 * a})`);
+      m.addColorStop(0, `rgba(250,246,232,${.95 * a})`); m.addColorStop(1, `rgba(190,222,218,${.9 * a})`);
       cx.fillStyle = m; cx.fillRect(sx - 32, syy - 32, 64, 64);
-      cx.fillStyle = `rgba(160,156,145,${.28 * a})`;
+      cx.fillStyle = `rgba(96,150,148,${.28 * a})`;
       [[-8, -6, 5], [6, 8, 4], [-2, 12, 3], [9, -10, 2.5]].forEach(([dx, dy, r]) => { cx.beginPath(); cx.arc(sx + dx, syy + dy, r, 0, 6.29); cx.fill(); });
       cx.globalCompositeOperation = 'destination-out';
       cx.fillStyle = '#000'; cx.beginPath(); cx.arc(sx + 14, syy - 8, 24, 0, 6.29); cx.fill();

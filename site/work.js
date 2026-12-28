@@ -37,7 +37,8 @@
     SHOTS[it.id] = (it.shots || []).map(s => [s[0], s[1] || '']);
   }
   const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty', 'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four', 'Twenty-five', 'Twenty-six', 'Twenty-seven', 'Twenty-eight', 'Twenty-nine', 'Thirty'];
-  const word = (n, cap) => { const w = n <= 30 ? WORDS[n] : String(n); return cap ? w : w.toLowerCase(); };
+  const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const word = (n, cap) => { const w = n <= 30 ? WORDS[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? '-' + WORDS[n % 10].toLowerCase() : '') : String(n); return cap ? w : w.toLowerCase(); };
 
   function apply(w) {
     w = w && typeof w === 'object' ? w : {};
@@ -53,10 +54,15 @@
     }
     const all = { ...builtIn, ...added }, placed = new Set();
     for (const g of ['demo', 'client']) {
-      const ids = [...(order[g] || []).filter(id => all[id] && !placed.has(id))];
-      ids.forEach(id => placed.add(id));
-      // anything not in the saved order keeps its default place at the end of its own group
-      defaultOrder[g].forEach(id => { if (!placed.has(id) && !(order.demo || []).includes(id) && !(order.client || []).includes(id)) { ids.push(id); placed.add(id); } });
+      const saved = (order[g] || []).filter(id => all[id] && !placed.has(id));
+      saved.forEach(id => placed.add(id));
+      // built-in cards the saved order doesn't know yet: the ones that ship ahead of every saved card (new builds,
+      // newest first) go to the top of their group, the rest keep their default place at the end
+      const inSaved = id => (order.demo || []).includes(id) || (order.client || []).includes(id);
+      const firstSaved = defaultOrder[g].findIndex(inSaved);
+      const front = [], back = [];
+      defaultOrder[g].forEach((id, i) => { if (placed.has(id) || inSaved(id)) return; (firstSaved > 0 && i < firstSaved ? front : back).push(id); placed.add(id); });
+      const ids = [...front, ...saved, ...back];
       Object.values(items).forEach(it => { if (added[it.id] && !placed.has(it.id) && it.group === g) { ids.push(it.id); placed.add(it.id); } });
       ids.forEach(id => GRIDS[g].appendChild(all[id]));
     }
@@ -64,18 +70,15 @@
     // keep the "Eight builds … seven systems" wording true
     const vis = g => [...GRIDS[g].children].filter(el => el.matches('.case') && el.style.display !== 'none').length;
     document.querySelectorAll('[data-wc]').forEach(s => { s.textContent = word(vis(s.dataset.wc), s.hasAttribute('data-cap')); });
-    // keep every row full whatever the order: the wide featured card takes a row of its own,
-    // and the cards between features fill rows of 3 (ending in 2+2 or 2 wide cards when the count doesn't divide)
+    document.querySelectorAll('[data-wn]').forEach(s => { const k = s.dataset.wn; s.textContent = k === 'all' ? vis('demo') + vis('client') : vis(k); });
+    // keep every row full whatever the order: the featured card takes a row of its own, the cards between
+    // features go 2 per row (big cards), and an odd last card is shown wide with its picture on the left
     for (const g of ['demo', 'client']) {
       const vis = [...GRIDS[g].children].filter(el => el.matches('.case') && el.style.display !== 'none');
       let seg = [];
       const flush = () => {
-        const n = seg.length, r = n % 3;
-        seg.forEach(el => { el.classList.remove('w2', 'w3', 'w4c'); el.classList.add('w2'); });
-        const set = (els, c) => els.forEach(el => { el.classList.remove('w2'); el.classList.add(c); });
-        if (r === 2) set(seg.slice(-2), 'w3');
-        else if (r === 1 && n >= 4) set(seg.slice(-4), 'w3');
-        else if (r === 1) set(seg.slice(-1), 'w4c');
+        seg.forEach(el => { el.classList.remove('w2', 'w3', 'w4c', 'w6'); el.classList.add('w3'); });
+        if (seg.length % 2) { const last = seg[seg.length - 1]; last.classList.remove('w3'); last.classList.add('w6'); }
         seg = [];
       };
       vis.forEach(el => { if (el.classList.contains('feature')) flush(); else seg.push(el); });
@@ -94,11 +97,11 @@
   // "Show more": each grid shows about 2 rows, a button opens the rest
   const LABEL = { demo: 'demo builds', client: 'client builds' }, open = { demo: false, client: false }, btns = {};
   function limitFor(cards) {
-    const w = innerWidth, cols = w <= 640 ? 1 : w <= 1060 ? 2 : 3;
+    const w = innerWidth, cols = w <= 640 ? 1 : 2, max = 3;
     let rows = 0, inRow = 0, n = 0;
     for (const el of cards) {
-      if (el.classList.contains('feature') || cols === 1) { if (inRow) { rows++; inRow = 0; } if (rows >= 2) break; rows++; n++; continue; }
-      if (rows >= 2) break;
+      if (el.classList.contains('feature') || cols === 1 || (w > 1060 && el.classList.contains('w6'))) { if (inRow) { rows++; inRow = 0; } if (rows >= max) break; rows++; n++; continue; }
+      if (rows >= max) break;
       inRow++; n++;
       if (inRow === cols) { rows++; inRow = 0; }
     }

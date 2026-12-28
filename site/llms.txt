@@ -1,21 +1,24 @@
 # Simeon Onabowale
 
-> Simeon Onabowale is an AI automation engineer based in Lagos, Nigeria. He builds n8n, Make.com and Zapier workflows, Claude-powered AI agents and chatbots, and GoHighLevel systems for teams in the US, UK and EU, and designs websites for service businesses. Website: https://simeononabowale.dev/
+> Simeon Onabowale is an AI and CRM automation expert based in Lagos, Nigeria. He helps service businesses in the US, UK and EU stop losing leads: he sets up and automates CRMs, builds AI agents and chatbots that answer and book, and connects the tools with n8n, Make.com and Zapier. He also designs websites for service businesses and makes AI video ads, product films, presenter videos and courses. Website: https://simeononabowale.dev/
 
 ## Who he is
 
 - Name: Simeon Onabowale
-- Role: AI automation engineer (freelance)
+- Role: AI and CRM automation expert (freelance)
 - Location: Lagos, Nigeria. Works remotely with US, UK and EU teams.
-- Tools: n8n (cloud and self-hosted), Make.com, Zapier, Claude and Claude Code, GoHighLevel, OpenAI, Vapi and Retell AI voice, WhatsApp Business API, Twilio, Google Workspace, HubSpot, Airtable, Stripe.
+- CRMs: GoHighLevel (most of the CRM builds shown on the site), HubSpot, Zoho CRM, Pipedrive, Airtable, and others with an API.
+- Tools: n8n (cloud and self-hosted), Make.com, Zapier, Claude and Claude Code, OpenAI, Vapi and Retell AI voice, WhatsApp Business API, Twilio, Google Workspace, Stripe.
 - Typical clients: law offices, real estate teams, clinics and medical centres, coaches and consultants.
 - Upwork: identity-verified freelancer, https://www.upwork.com/freelancers/~012e9a6098279f78fc
+- About page with photos and a short bio: https://simeononabowale.dev/about/
+- Official profiles: https://www.linkedin.com/in/simeononabowale, https://www.instagram.com/simeononabowale/, https://www.facebook.com/simeononabowale, https://x.com/simeononabowale, https://www.tiktok.com/@simeononabowale
 
 ## What people hire him for
 
-- Freelance AI automation specialist: an alternative to hiring an AI automation agency or a no-code automation agency. Clients work directly with the builder.
+- Freelance AI and CRM automation expert: an alternative to hiring an AI automation agency or a no-code automation agency. Clients work directly with the builder.
 - AI workflow automation services and business process automation with AI.
-- GoHighLevel automation expert: pipelines, workflows, forms, contracts, onboarding.
+- CRM setup and automation expert: pipelines, forms, contracts, onboarding and follow-up, in GoHighLevel, HubSpot and other CRMs.
 - n8n workflow automation expert, plus Make.com and Zapier, and custom API integration services.
 - AI CRM automation services and an automated lead qualification system: leads scored by rules, answered in seconds, routed to a person when hot.
 - Omnichannel lead generation automation: forms, ads, WhatsApp, calls and email into one pipeline.
@@ -27,7 +30,7 @@
 - Document and data pipelines: PDFs, contracts and forms read by AI, checked in code, and turned into filled templates, sheets or CRM records.
 - n8n workflow builds: from a single integration to multi-branch systems with retries, error workflows and alerts.
 - AI agents and assistants: WhatsApp, website and voice assistants that answer, qualify and book, with a human hand-off.
-- GoHighLevel systems: pipelines, fields, tags, workflows, forms, contracts and email templates, set up and documented.
+- CRM setup and automation: pipelines, fields, forms, contracts, email templates and follow-up, set up and documented in the CRM the client uses.
 - Lead generation engines: research, qualification and personalised first lines at volume.
 - Rescues and audits: automations that fail silently or were left behind by another developer, diagnosed, fixed and documented.
 
@@ -40,6 +43,14 @@
 - Live client site: Himalexy Auto Consult, car hire and sales in Lagos and Abuja (https://himalexy-auto.pages.dev). Booking requests go straight to WhatsApp.
 - Four design studies with before-and-after comparisons (a dental practice, a roofer, an events company, a hair salon). The businesses are fictional. Real client redesigns are shown only with the owner's permission.
 
+## AI video production
+
+- Page: https://simeononabowale.dev/ai-video/
+- AI-made video for brands, local businesses and creators: AI UGC ads with several opening hooks to test, product story ads, cinematic product films, local business promos, AI spokespeople, course lesson videos, training and explainer videos, vertical drama series episodes, AI podcast clips, animated episodes, 3D character ads, branded B-roll and faceless shorts.
+- Every edit can be delivered in 9:16, 4:5, 1:1 and 16:9, in other languages, with captions, and with raw clips.
+- Work shown: GlowLab vitamin C serum UGC ad (two hooks), 001 Airport Taxis ad and B-roll (Shropshire, UK), Neuronest sensory balance board story ad, a cinematic body-cream film, an AI spokesperson, Homecare Startup Academy (31 AI-presented lesson videos across 6 modules), Color America Adventures (a 3D kids' episode), a full vertical drama episode, an AI podcast host and a talking-baby podcast clip.
+- Starts with three free test frames of the client's product before any payment; then half upfront, half on delivery.
+
 ## Selected work (client names are kept private)
 
 - Closing documents for a real-estate law office: a 200-page title binder PDF goes into a folder and a 14-page, signing-ready closing packet comes out (5 documents plus 2 state forms, 82 editable form fields). Built with n8n and Claude.
@@ -48,7 +59,7 @@
 - Tax-preparer onboarding in GoHighLevel: agreement, e-signature, tagging and welcome email with every step tracked.
 - Lead engine: researches 1,000+ UK businesses in one run and writes a pitch for each. Built with Claude Code.
 - Closing Desk: an in-house web app designed to replace a per-seat case-management tool.
-- "Keys to Close": a phased GoHighLevel system for a new realtor.
+- "Keys to Close": a phased CRM system for a new realtor, in GoHighLevel.
 
 ## How he works
 

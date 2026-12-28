@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://simeononabowale.dev/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image>
       <image:loc>https://simeononabowale.dev/assets/simeon.jpg</image:loc>
     </image:image>
@@ -12,6 +12,41 @@
     <lastmod>2026-12-10</lastmod>
     <image:image>
       <image:loc>https://simeononabowale.dev/websites/img/himalexy-desktop.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://simeononabowale.dev/ai-video/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/ai-video/media/neuronest.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://simeononabowale.dev/about/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-portrait.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-amber-wall.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-working.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-blue-outfit.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-two-laptops.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-smiling.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-terrace.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://simeononabowale.dev/about/img/simeon-onabowale-teal-outfit.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

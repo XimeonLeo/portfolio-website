@@ -83,7 +83,7 @@
     instagram: p => `<div class="cm-head"><span class="ic">${I.back}</span>${avatar(p, 'ring')}<div class="hn"><b>${p.biz}</b><small>${p.full}</small></div><span class="ic">${I.call}</span><span class="ic">${I.video}</span></div>`,
     messenger: p => `<div class="cm-head"><span class="ic">${I.back}</span>${avatar(p, 'dot')}<div class="hn"><b>${p.biz}</b><small class="cm-st">Active now</small></div><span class="ic">${I.call}</span><span class="ic">${I.video}</span></div>`,
     telegram: p => `<div class="cm-head"><span class="tback">${I.back}<span>Chats</span></span><div class="hn"><b>${p.biz}</b><small class="cm-st">bot</small></div>${avatar(p)}</div>`,
-    web: p => `<div class="cm-site"><span class="site-logo">${p.av}</span><span class="site-bars"><i></i><i></i><i></i></span></div><div class="cm-head"><span class="cm-av" style="--avc:#FF4F1A">AI</span><div class="hn"><b>${p.biz}</b><small class="cm-st">Typically replies instantly</small></div><span class="ic x">×</span></div>`,
+    web: p => `<div class="cm-site"><span class="site-logo">${p.av}</span><span class="site-bars"><i></i><i></i><i></i></span></div><div class="cm-head"><span class="cm-av" style="--avc:#0B6B70">AI</span><div class="hn"><b>${p.biz}</b><small class="cm-st">Typically replies instantly</small></div><span class="ic x">×</span></div>`,
   };
   const INPUT = {
     whatsapp: () => `<div class="cm-in"><span class="ic">${I.plus}</span><span class="cm-field"><span class="ph">Message</span><span class="tx"></span><span class="ic sm">${I.smile}</span></span><span class="ic cm-cam">${I.cam}</span><span class="cm-send ic">${I.mic}</span></div>`,

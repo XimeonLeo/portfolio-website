@@ -4,17 +4,17 @@
   var DEFAULTS = {
     name: 'Simeon Onabowale',
     initials: 'SO',
-    role: 'AI automation engineer',
+    role: 'AI & CRM automation expert',
     photo: 'assets/simeon.jpg',
-    accent: '#FF4F1A',
-    paper: '#F3EFE6',
-    ink: '#15140F',
-    night: '#11110E',
+    accent: '#0B6B70',
+    paper: '#F3F8F6',
+    ink: '#062B2E',
+    night: '#062B2E',
     showAvail: true,
     avail: 'Taking on 2 new builds this month',
     heroTitle: 'The future is\na handshake.',
     heroSub: 'Where human vision meets AI power.',
-    heroLede: "I'm Simeon. I build AI agents, chatbots, n8n workflows and GoHighLevel systems that take the repetitive work off your team and make sure no lead slips through. You bring the vision. The machines do the busywork.",
+    heroLede: "I'm Simeon. I build AI agents, chatbots and CRM automation that take the repetitive work off your team and make sure no lead slips through. You bring the vision. The machines do the busywork.",
     heroFor: 'For coaches, consultants, medical centres, law offices & real estate teams',
     whatsapp: '2348110117004',
     email: 'simeono.automation@gmail.com',
@@ -41,10 +41,10 @@
     if (same(s.paper, DEFAULTS.paper) && same(s.ink, DEFAULTS.ink)) setVars({ '--paper': null, '--paper-2': null, '--card': null, '--line': null, '--line-2': null, '--ink': null, '--ink-2': null, '--mute': null });
     else {
       var dark = lum(s.paper) < .4;
-      setVars({ '--paper': s.paper, '--paper-2': mix(s.paper, s.ink, .06), '--card': dark ? mix(s.paper, '#ffffff', .06) : mix(s.paper, '#ffffff', .55),
+      setVars({ '--paper': s.paper, '--paper-2': mix(s.paper, s.ink, .06), '--card': dark ? mix(s.paper, '#FFFFFF', .06) : mix(s.paper, '#FFFFFF', .55),
         '--line': mix(s.paper, s.ink, .14), '--line-2': mix(s.paper, s.ink, .22), '--ink': s.ink, '--ink-2': mix(s.ink, s.paper, .2), '--mute': mix(s.ink, s.paper, .42) });
     }
-    setVars(same(s.night, DEFAULTS.night) ? { '--night': null, '--night-2': null, '--night-line': null } : { '--night': s.night, '--night-2': mix(s.night, '#ffffff', .05), '--night-line': mix(s.night, '#ffffff', .13) });
+    setVars(same(s.night, DEFAULTS.night) ? { '--night': null, '--night-2': null, '--night-line': null } : { '--night': s.night, '--night-2': mix(s.night, '#FFFFFF', .05), '--night-line': mix(s.night, '#FFFFFF', .13) });
   }
 
   function text(el, v) {

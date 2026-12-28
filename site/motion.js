@@ -529,16 +529,16 @@ function snip(n) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size, size);
     const c = size / 2, Rs = R * F / Math.sqrt(F * F - 1);
     // glow + body
-    let g = ctx.createRadialGradient(c, c, Rs * .6, c, c, Rs * 1.45); g.addColorStop(0, 'rgba(255,79,26,.28)'); g.addColorStop(1, 'rgba(255,79,26,0)');
+    let g = ctx.createRadialGradient(c, c, Rs * .6, c, c, Rs * 1.45); g.addColorStop(0, 'rgba(255,176,32,.28)'); g.addColorStop(1, 'rgba(255,176,32,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, Rs * 1.45, 0, 7); ctx.fill();
     g = ctx.createRadialGradient(c - Rs * .35, c - Rs * .4, Rs * .1, c, c, Rs); g.addColorStop(0, '#2a2620'); g.addColorStop(.7, '#15130f'); g.addColorStop(1, '#0b0a08');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, Rs, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,140,90,.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(c, c, Rs, 0, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,206,107,.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(c, c, Rs, 0, 7); ctx.stroke();
     // dots
     for (let i = 0; i < pts.length; i++) {
       const [la, lo, w] = pts[i], p = project(la, lo);
-      if (p.z < -.05) { ctx.fillStyle = 'rgba(236,232,221,.07)'; ctx.fillRect(p.x, p.y, 1.1, 1.1); continue; }
-      const a = (.25 + .7 * p.z) * (w || .6); ctx.fillStyle = `rgba(236,232,221,${a})`;
+      if (p.z < -.05) { ctx.fillStyle = 'rgba(235,245,243,.07)'; ctx.fillRect(p.x, p.y, 1.1, 1.1); continue; }
+      const a = (.25 + .7 * p.z) * (w || .6); ctx.fillStyle = `rgba(235,245,243,${a})`;
       const s = 1.15 * p.k * (w ? 1.3 : 1); ctx.beginPath(); ctx.arc(p.x, p.y, s, 0, 7); ctx.fill();
     }
     // connections to the core + chips
@@ -546,10 +546,10 @@ function snip(n) {
     chips.forEach((ch, i) => {
       const p = project(ch.lat, ch.lon, 1.16), front = p.z > -.15;
       const cx = c, cy = c, mxp = (p.x + cx) / 2 + (p.x - cx) * .25, myp = (p.y + cy) / 2 + (p.y - cy) * .25 - 20;
-      ctx.strokeStyle = front ? `rgba(255,120,70,${.2 + .45 * Math.max(0, p.z)})` : 'rgba(255,120,70,.06)'; ctx.lineWidth = front ? 1.2 : .8;
+      ctx.strokeStyle = front ? `rgba(255,198,87,${.2 + .45 * Math.max(0, p.z)})` : 'rgba(255,198,87,.06)'; ctx.lineWidth = front ? 1.2 : .8;
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(mxp, myp, cx, cy); ctx.stroke();
       if (front && !reduce) { const u = (time * .45 + i * .137) % 1, bx = (1 - u) * (1 - u) * p.x + 2 * (1 - u) * u * mxp + u * u * cx, by = (1 - u) * (1 - u) * p.y + 2 * (1 - u) * u * myp + u * u * cy;
-        ctx.fillStyle = '#FFB089'; ctx.beginPath(); ctx.arc(bx, by, 2.2, 0, 7); ctx.fill(); }
+        ctx.fillStyle = '#FFCE6B'; ctx.beginPath(); ctx.arc(bx, by, 2.2, 0, 7); ctx.fill(); }
       const sc = .55 + .5 * (p.k - .75) / .5;
       ch.el.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%) scale(${clamp(sc, .45, 1.25)})`;
       ch.el.style.opacity = front ? clamp(.35 + p.z * 1.2, .35, 1) : .14;

@@ -6,7 +6,7 @@
 
 <a href="#-workflows-you-can-watch-run"><img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=800&size=34&duration=2600&pause=900&color=FF4F1A&center=true&vCenter=true&width=760&height=60&lines=The+future+is+a+handshake.;Where+human+vision+meets+AI+power.;You+bring+the+vision.;The+machines+do+the+busywork." alt="The future is a handshake."></a>
 
-**I build AI agents, chatbots, n8n workflows and GoHighLevel systems<br>that take the repetitive work off your team and make sure no lead slips through.**
+**I build AI agents, chatbots, n8n workflows and CRM systems<br>that take the repetitive work off your team and make sure no lead slips through.**
 
 <sub>For coaches · consultants · medical centres · law offices · real estate teams</sub>
 
@@ -179,7 +179,7 @@
 
 | | Outcome | Service |
 |:-:|---|---|
-| `01` | **Automate your pipeline** | GoHighLevel automation expert <sub>· Leads & CRM</sub> |
+| `01` | **Automate your pipeline** | CRM automation expert <sub>· Leads & CRM</sub> |
 | `02` | **Every deal gets a next step** | AI CRM automation services <sub>· Leads & CRM</sub> |
 | `03` | **Know who is worth calling** | Automated lead qualification system <sub>· Leads & CRM</sub> |
 | `04` | **Never miss a call** | AI voice agents for business <sub>· Conversations</sub> |
@@ -293,7 +293,7 @@
 
 <img src="site/assets/simeon-square.jpg" alt="Simeon Onabowale" width="150" align="left" hspace="18">
 
-I'm **Simeon Onabowale**, an AI automation engineer based in **Lagos, Nigeria**. I build n8n, Make.com and Zapier workflows, Claude-powered AI agents and chatbots, and GoHighLevel systems for teams in the US, UK and EU.
+I'm **Simeon Onabowale**, an AI & CRM automation expert based in **Lagos, Nigeria**. I build n8n, Make.com and Zapier workflows, Claude-powered AI agents and chatbots, and CRM systems for teams in the US, UK and EU.
 
 Most of my work is for law offices, real estate teams, clinics, coaches and consultants: the document reading, lead follow-up and data entry that eats a team's week. Every build runs on your own accounts and comes with a written handover guide, so you own it and you're never locked in to me.
 
